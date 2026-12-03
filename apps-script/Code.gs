@@ -1,5 +1,5 @@
 // Backend for Cosmo Task Checker. Run setup() once, then deploy as a web app
-// (Execute as: Me. Who has access: Anyone). Set the script property TEAM_CODE.
+// (Execute as: Me. Who has access: Anyone). setup() makes a random TEAM_CODE and emails it to you.
 const TEAMS = ["Build","Design","Programming","Outreach","Documentation","Leadership"];
 const NAMES = ["Andrew","Anvitha","David","Haven","Jeremy","Joon","Joshua","Kaan","Kennedy","Lasaya","Marc",
   "Max Lim","Maya","Nithin","Noyan","Reaya","Rohan","Rylee","Sophia","Sy","Vishwa"];
@@ -13,7 +13,9 @@ function setup() {
     p.setProperty("SHEET_ID", ss.getId());
   }
   if (!p.getProperty("FOLDER_ID")) p.setProperty("FOLDER_ID", DriveApp.createFolder("Cosmo task photos").getId());
-  MailApp.getRemainingDailyQuota(); // asks for the mail permission during setup
+  if (!p.getProperty("TEAM_CODE")) p.setProperty("TEAM_CODE", Utilities.getUuid().replace(/-/g, "").slice(0, 10));
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), "Cosmo Task Checker team code",
+    "Share this code with the team privately: " + p.getProperty("TEAM_CODE"));
 }
 
 function reply(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

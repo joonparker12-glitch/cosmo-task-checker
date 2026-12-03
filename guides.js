@@ -3,7 +3,7 @@ const SUBTEAMS = {
   "Leadership": ["Keep owners, dates and priorities clear.", ["Confirm each owner knows their next deadline.", "Answer check requests within 2 days.", "Write down every decision and who acts on it."]],
   "Build": ["Make the robot reliable, then prove it with test logs.", ["Power off and unplug the battery before wiring or reaching into mechanisms.", "Wear eye protection when cutting, drilling or testing the shooter.", "Log each test run as pass or fail with the cause.", "A mechanism is not done until it passes its clean-cycle target."]],
   "Programming": ["Working, tested code that the build team can rely on.", ["Commit and push after every session with a clear message.", "Test on blocks before testing on the field.", "Record the values you tune so they can be restored.", "Call out loud before enabling the robot."]],
-  "Design": ["Parts and kits that people can actually use.", ["Save CAD with a version number.", "Photograph every prototype before changing it.", "Write down what a tester struggled with and what you changed."]],
+  "Design": ["Parts and kits that people can actually use.", ["When robot CAD is done, climb the CAD ladder or claim a Flex Crew role.", "Save CAD with a version number.", "Photograph every prototype before changing it.", "Write down what a tester struggled with and what you changed."]],
   "Reach": ["Bring new people into FIRST and count them.", ["Get Joon's approval on the idea before contacting anyone.", "Name an adult lead for every partner, and keep them copied on messages.", "Record date, hours, people reached and new recruits."]],
   "Connect": ["Learn from engineers and show how it changed the robot or the team.", ["Write your learning goals before each session.", "Keep a mentor or parent copied on emails to outside adults.", "After each session, write one change the team will make."]],
   "Sustain": ["Show the team will keep running after this season.", ["Give every target a number, a date and an owner.", "Review monthly and record what changed.", "Name a successor for each lead role."]],
@@ -13,6 +13,9 @@ const SUBTEAMS = {
   "Presentation": ["Know what every sub-team did well enough to explain it unaided.", ["Ask each sub-team lead to teach you, then explain it back.", "Keep one page of numbers per sub-team.", "The lead signs off before you count a topic as learned."]]
 };
 const GUIDES = {
+T79:["Sustain","The role list is approved and every claim has a yes or no each Sunday.","Screenshot of the Open roles tab."],
+T80:["Design","The role board is current and each designer has modeled one existing part from measurements.","Screenshot of the board and the CAD models."],
+T81:["Sustain","The starting on-time task rate is written down and the first weekly review has changes listed.","Screenshot of the baseline and review notes."],
 T01:["Leadership","Everyone has seen the plan, owners are confirmed, and each subsystem test has a written pass mark.","Screenshot of the shared message and the list of pass marks."],
 T02:["Programming","The robot drives forward, strafes and turns correctly from the gamepad on the field.","Short note with the commit link and a photo of the test."],
 T03:["Finance","30 businesses listed with contact and ask amount, plus a 1-page sponsor sheet.","Screenshot of the list and the sheet."],

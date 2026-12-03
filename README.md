@@ -17,6 +17,7 @@ Upload these files to a repository, then Settings > Pages > Deploy from branch `
 - Availability: the "Availability" tab of the same sheet; the newest answer per name and date counts. Every day is listed by week up to `LAST_DATE` in `config.js`.
 - Hours: emailed to the captain in the format the hours log imports into "Waiting for approval".
 - Task list: edit `tasks.js`. Guidelines ("done when" and proof for each task, rules per sub-team): edit `guides.js`.
+- Outreach by award and Flex Crew roles: edit `outreach.js`. A role claim arrives as a check request named "Open role claim".
 - Reminders and "Check requested" marks are kept in each member's own browser; the page cannot read the backend.
 
 The page and task list (first names included) are public. Never commit the team code.

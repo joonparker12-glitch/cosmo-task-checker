@@ -125,13 +125,31 @@ function summary() {
   const n = answers().length; if (n) parts.push(`${n} availability day${n > 1 ? "s" : ""}`);
   $("summary").textContent = parts.length ? "Ready to send: " + parts.join(", ") + "." : "Nothing filled in yet.";
 }
+const claims = ROLES.map(r => ({ id: r[0], task: "Open role claim: " + r[1], due: "", checker: "Joon" }));
+const findTask = id => TASKS.concat(claims).find(x => x.id === id);
+function renderRoles() {
+  const asked = load(sentKey()) || [];
+  $("roles").replaceChildren(...ROLES.map(([id, role, what, team, hours, level]) => {
+    const done = $("member").value && asked.includes(id), c = el("article", "card" + (done ? " green" : ""));
+    c.append(el("span", "tag", team), el("span", "tag", level), el("p", "title", role), el("p", "", what), el("p", "hint", hours + " hours a week"));
+    const b = el("button", "pill secondary", done ? "Requested" : "Claim this role"); b.type = "button"; b.disabled = done;
+    b.setAttribute("aria-label", b.textContent + ": " + role);
+    b.onclick = () => {
+      if (!$("member").value) { $("member").focus(); return; }
+      $("task").value = id; $("task").onchange(); $("check").checked = true; show("t-update", true); $("main").scrollIntoView();
+      $("msg").textContent = "Add a note on when you can help, then press Send.";
+    };
+    c.append(b); return c;
+  }));
+}
 function fillMember() {
   const list = mine();
-  $("task").replaceChildren(opt("", "No task"), ...list.map(t => opt(t.id, t.task)));
-  $("task").onchange(); renderTasks(); renderAvail();
+  const group = el("optgroup"); group.label = "Claim a Flex Crew role"; group.append(...claims.map(t => opt(t.id, t.task)));
+  $("task").replaceChildren(opt("", "No task"), ...list.map(t => opt(t.id, t.task)), group);
+  $("task").onchange(); renderTasks(); renderAvail(); renderRoles();
 }
 $("task").onchange = () => {
-  const t = TASKS.find(x => x.id === $("task").value);
+  const t = TASKS.find(x => x.id === $("task").value);   // role claims have no guide
   $("how").hidden = !t; $("how").replaceChildren(...(t ? [howTo(t)] : [])); summary();
 };
 $("member").onchange = () => {
@@ -140,6 +158,15 @@ $("member").onchange = () => {
   fillMember();
 };
 
+$("frules").append(...FLEX_RULES.map(r => el("li", "", r)));
+for (const [award, need] of Object.entries(AWARDS)) {
+  $("outreach").append(el("h3", "", award + " Award"), el("p", "", need));
+  for (const [, project, owner, why, count, frame] of OUTREACH.filter(o => o[0] === award)) {
+    const d = el("details"); d.append(el("summary", "", project));
+    for (const [k, v] of [["Owner: ", owner], ["Purpose: ", why], ["Impact to count: ", count], ["How to frame it: ", frame]]) { const p = el("p"); p.append(el("strong", "", k), v); d.append(p); }
+    $("outreach").append(d);
+  }
+}
 const subteams = $("teams");
 for (const [team, [goal, rules]] of Object.entries(SUBTEAMS)) {
   const d = el("details"), ul = el("ul"), dl = el("ul");
@@ -202,7 +229,7 @@ $("f").onsubmit = async ev => {
   if (!SCRIPT_URL) return say("Not connected yet: the captain still needs to add the script URL.");
   $("go").disabled = true; say("Sending…");
   try {
-    const t = TASKS.find(x => x.id === $("task").value);
+    const t = findTask($("task").value);
     const body = { rid, availability: answers(), code: $("code").value, name: $("member").value,
       task: t || null, check: $("check").checked, note: $("note").value,
       photos: await Promise.all(files.map(shrink)),
@@ -216,7 +243,7 @@ $("f").onsubmit = async ev => {
     rid = newId();
     ["note","work","photos","approx"].forEach(i => $(i).value = ""); $("check").checked = false;
     $("avail").querySelectorAll("select").forEach(s => s.value = "");
-    $("task").value = ""; $("task").onchange(); renderTasks(); renderAvail();
+    $("task").value = ""; $("task").onchange(); renderTasks(); renderAvail(); renderRoles();
   } catch (e) { say("Couldn't send: " + e.message); }
   $("go").disabled = false;
 };

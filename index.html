@@ -76,6 +76,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);paddin
 <div class="box"><h2>Reminders</h2><div id="remind" aria-live="polite"></div>
 <button type="button" class="pill secondary" id="ics" hidden>Add my deadlines to my calendar</button></div>
 <div class="box"><h2>Your tasks</h2><p class="hint">Deadlines are end of day. Open "How to finish this" before you start.</p><div id="list"><p>Pick your name above.</p></div></div>
+<div class="box" id="flexbox"><h2>Flex Crew: open roles</h2><p class="hint">Have spare time, or is one sub-team swamped? Claim a role. Claiming sends Joon a request.</p><details><summary>Flex Crew rules</summary><ul id="frules"></ul></details><details><summary>See open roles</summary><div id="roles"></div></details></div>
 </div>
 
 <div role="tabpanel" id="p-update" aria-labelledby="t-update" hidden>
@@ -114,6 +115,8 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);paddin
 <li>Log hours the same day you work.</li>
 <li>Never put the team code, passwords or bank details in notes or photos.</li></ul>
 <h3>Key dates</h3><ul><li>Fri Dec 11: subsystem testing and mastery quiz</li><li>Sat Dec 12: league meet (date to be confirmed)</li><li>Fri Jan 15: final review and go/no-go</li><li>Sat Jan 16: league tournament (date to be confirmed)</li></ul></div>
+<div class="box"><h2>Outreach by award</h2><p class="hint">Every project sits under one award. Frame each as: need, action, numbers, what changed, what is next.</p>
+<ul><li>Judges count this season's work (since Jan 1, 2026) that they see or hear at the event or in the portfolio, not websites.</li><li>Ongoing work with real impact beats one-off events.</li><li>Some events give only one of Connect, Reach or Sustain, and a team wins one judged award per event.</li></ul><div id="outreach"></div></div>
 <div class="box"><h2>Sub-team guidelines</h2><p class="hint">Open your sub-team to see how to work and every deadline.</p><div id="teams"></div></div>
 </div>
 
@@ -123,5 +126,6 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);paddin
 <script src="config.js"></script>
 <script src="tasks.js"></script>
 <script src="guides.js"></script>
+<script src="outreach.js"></script>
 <script src="app.js"></script>
 </body></html>

@@ -147,6 +147,13 @@ const TASKS = [
   "id": "T78"
  },
  {
+  "id": "T79",
+  "owner": "Joon",
+  "task": "Flex Crew: approve the role list and assign claimed roles every Sunday",
+  "due": "2026-12-06",
+  "checker": "Joshua"
+ },
+ {
   "id": "T10",
   "owner": "Kaan",
   "task": "Finalize the V2 build: integrate undershooter, intake and turret",
@@ -259,6 +266,13 @@ const TASKS = [
   "checker": "Sy"
  },
  {
+  "id": "T80",
+  "owner": "Sy",
+  "task": "Flex Crew: run the role board and finish CAD ladder step 1 with the designers",
+  "due": "2026-12-09",
+  "checker": "Anvitha"
+ },
+ {
   "id": "T22",
   "owner": "Vishwa",
   "task": "Build the shooter lookup table (LUT) and tune PID",
@@ -354,6 +368,13 @@ const TASKS = [
   "owner": "Max Lim",
   "task": "Mastery quiz on every sub-team: 18 of 20 correct, retake until passed",
   "due": "2026-12-11",
+  "checker": "Joon"
+ },
+ {
+  "id": "T81",
+  "owner": "Anvitha",
+  "task": "Flex Crew: record the baseline on-time rate and hold the first weekly review",
+  "due": "2026-12-13",
   "checker": "Joon"
  },
  {

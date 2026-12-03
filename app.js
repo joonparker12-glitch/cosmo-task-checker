@@ -1,40 +1,172 @@
 const $ = id => document.getElementById(id);
 const local = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const opt = (v, t) => new Option(t, v);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+// Remembered on this device only. The team code is never stored.
+const load = k => { try { return JSON.parse(localStorage.getItem("cosmo-" + k)); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem("cosmo-" + k, JSON.stringify(v)); } catch {} };
+const today = () => local(new Date());
+const daysUntil = d => Math.round((new Date(d + "T12:00") - new Date(today() + "T12:00")) / 864e5);
+const nice = d => new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+const when = n => n < -1 ? `${-n} days overdue` : n === -1 ? "1 day overdue" : n === 0 ? "due today" : n === 1 ? "due tomorrow" : `${n} days left`;
+const sentKey = () => "checked-" + $("member").value;
+const mine = () => TASKS.filter(t => t.owner === $("member").value).sort((a, b) => a.due.localeCompare(b.due));
+const tone = t => (load(sentKey()) || []).includes(t.id) ? "green" : daysUntil(t.due) < 0 ? "red" : daysUntil(t.due) <= 3 ? "amber" : "";
+
 const names = [...new Set(TASKS.map(t => t.owner))].sort();
 $("member").append(opt("", "Choose your name"), ...names.map(n => opt(n, n)));
-$("date").value = local(new Date());
+$("date").value = today();
+
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function show(id, focus) {
+  for (const t of tabs) {
+    const on = t.id === id;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    $(t.getAttribute("aria-controls")).hidden = !on;
+    if (on && focus) t.focus();
+  }
+  document.querySelector(".send").hidden = id === "t-guide";
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => { show(t.id); if (scrollY > 250) $("main").scrollIntoView(); };
+  t.onkeydown = e => {
+    const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault(); show(tabs[(n + tabs.length) % tabs.length].id, true);
+  };
+});
+
+function note(kind, title, text) { const n = el("div", "note " + kind); n.append(el("strong", "", title), el("span", "", text)); return n; }
+function howTo(t) {
+  const [, done, proof] = GUIDES[t.id] || ["", "Ask your checker what finished looks like.", "A photo or note."];
+  const box = el("div");
+  for (const [k, v] of [["Done when: ", done], ["Send as proof: ", proof], ["Then: ", `tick "Ready for a check" so ${t.checker} can review it.`]]) {
+    const p = el("p"); p.append(el("strong", "", k), v); box.append(p);
+  }
+  return box;
+}
+function card(t) {
+  const k = tone(t), c = el("article", "card " + k), team = (GUIDES[t.id] || ["Team"])[0];
+  c.append(el("span", "tag", team), el("span", "tag " + k, k === "green" ? "Check requested" : when(daysUntil(t.due))));
+  c.append(el("p", "title", t.task), el("p", "hint", `Deadline: ${nice(t.due)} · Checker: ${t.checker}`));
+  const d = el("details"); d.append(el("summary", "", "How to finish this"), howTo(t));
+  const b = el("button", "pill secondary", "Send update on this task"); b.type = "button";
+  b.onclick = () => { $("task").value = t.id; $("task").onchange(); show("t-update", true); $("main").scrollIntoView(); };
+  c.append(d, b); return c;
+}
+function renderTasks() {
+  const list = mine(), name = $("member").value;
+  $("list").replaceChildren(); $("remind").replaceChildren();
+  $("ics").hidden = !name;
+  if (!name) {
+    $("list").append(el("p", "", "Pick your name above."));
+    $("remind").append(note("", "Start here", "Pick your name to see your deadlines."));
+  } else {
+    const open = list.filter(t => tone(t) !== "green");
+    const late = open.filter(t => daysUntil(t.due) < 0), soon = open.filter(t => daysUntil(t.due) >= 0 && daysUntil(t.due) <= 3);
+    const say = ts => ts.map(t => `${t.task} (${nice(t.due)})`).join("; ");
+    if (late.length) $("remind").append(note("red", `${late.length} past deadline`, say(late)));
+    if (soon.length) $("remind").append(note("amber", `${soon.length} due in the next 3 days`, say(soon)));
+    if (!late.length && !soon.length) {
+      const n = open.find(t => daysUntil(t.due) >= 0);
+      $("remind").append(note("green", "Nothing urgent", n ? `Next: ${n.task} (${nice(n.due)})` : "No open deadlines."));
+    }
+    const groups = [["Past deadline", t => tone(t) !== "green" && daysUntil(t.due) < 0], ["Due in the next 7 days", t => tone(t) !== "green" && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 7],
+      ["Later", t => tone(t) !== "green" && daysUntil(t.due) > 7], ["Check requested", t => tone(t) === "green"]];
+    for (const [title, test] of groups) { const g = list.filter(test); if (g.length) $("list").append(el("h3", "", title), ...g.map(card)); }
+  }
+  const urgent = name ? list.filter(t => tone(t) !== "green" && daysUntil(t.due) <= 3).length : 0;
+  $("b-tasks").hidden = !urgent; $("b-tasks").textContent = urgent;
+}
+
 const short = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 let week, grid;
-for (let d = new Date(local(new Date()) + "T12:00"); local(d) <= LAST_DATE; d.setDate(d.getDate() + 1)) {
+for (let d = new Date(today() + "T12:00"); local(d) <= LAST_DATE; d.setDate(d.getDate() + 1)) {
   const mon = new Date(d); mon.setDate(d.getDate() - (d.getDay() + 6) % 7);
   if (local(mon) !== week) {
-    const box = document.createElement("details"), title = document.createElement("summary");
-    box.open = !week; week = local(mon); title.textContent = "Week of " + short(mon);
-    grid = document.createElement("div"); grid.className = "days";
-    box.append(title, grid); $("avail").append(box);
+    const box = el("details"); box.open = !week; week = local(mon);
+    grid = el("div", "days");
+    const row = el("div");
+    const g = grid;
+    for (const v of ["Yes", "No"]) {
+      const b = el("button", "pill secondary", "All " + v); b.type = "button";
+      b.onclick = () => { g.querySelectorAll("select").forEach(s => s.value = v); renderAvail(); };
+      row.append(b);
+    }
+    row.style.marginBottom = "14px";
+    box.append(el("summary", "", "Week of " + short(mon)), row, grid); $("avail").append(box);
   }
-  const l = document.createElement("label");
-  l.textContent = d.toDateString().slice(0, 10);
-  const s = document.createElement("select"); s.dataset.date = local(d);
+  const l = el("label", "", nice(local(d)));
+  const s = el("select"); s.dataset.date = local(d);
   s.append(opt("", "No answer"), ...["Yes","Late","Maybe","No"].map(v => opt(v, v)));
+  s.onchange = () => renderAvail();
   l.append(s); grid.append(l);
+}
+function renderAvail() {
+  const name = $("member").value, sent = load("avail-" + name) || {};
+  const missing = [...$("avail").querySelectorAll("select")].filter(s => daysUntil(s.dataset.date) < 7 && !s.value && !sent[s.dataset.date]).length;
+  const n = $("aremind");
+  n.className = "note " + (!name ? "" : missing ? "amber" : "green");
+  n.textContent = !name ? "Pick your name to see your reminder."
+    : missing ? `Reminder: ${missing} of the next 7 days still need an answer.` : "The next 7 days are answered.";
+  $("b-avail").hidden = !name || !missing; $("b-avail").textContent = missing;
+  summary();
 }
 const answers = () => [...$("avail").querySelectorAll("select")].filter(s => s.value).map(s => ({date: s.dataset.date, answer: s.value}));
 let rid = newId();
+
 function newId(){ return crypto.randomUUID().replace(/-/g, "").slice(0, 20); }
 
-$("member").onchange = () => {
-  const mine = TASKS.filter(t => t.owner === $("member").value);
-  $("list").replaceChildren(...mine.map(t => {
-    const li = document.createElement("li");
-    li.textContent = `${t.task} (due ${t.due}, checked by ${t.checker})`;
-    if (t.due < local(new Date())) li.className = "late";
-    return li;
-  }));
-  $("task").replaceChildren(opt("", "No task, hours only"), ...mine.map(t => opt(t.id, t.task)));
+
+function summary() {
+  const parts = [];
+  if ($("task").value) parts.push("1 task update");
+  if ($("hrs").checked) parts.push("hours");
+  const n = answers().length; if (n) parts.push(`${n} availability day${n > 1 ? "s" : ""}`);
+  $("summary").textContent = parts.length ? "Ready to send: " + parts.join(", ") + "." : "Nothing filled in yet.";
+}
+function fillMember() {
+  const list = mine();
+  $("task").replaceChildren(opt("", "No task"), ...list.map(t => opt(t.id, t.task)));
+  $("task").onchange(); renderTasks(); renderAvail();
+}
+$("task").onchange = () => {
+  const t = TASKS.find(x => x.id === $("task").value);
+  $("how").hidden = !t; $("how").replaceChildren(...(t ? [howTo(t)] : [])); summary();
 };
-$("hrs").onchange = () => $("hbox").hidden = !$("hrs").checked;
+$("member").onchange = () => {
+  save("name", $("member").value);
+  $("avail").querySelectorAll("select").forEach(s => s.value = "");
+  fillMember();
+};
+
+const subteams = $("teams");
+for (const [team, [goal, rules]] of Object.entries(SUBTEAMS)) {
+  const d = el("details"), ul = el("ul"), dl = el("ul");
+  ul.append(...rules.map(r => el("li", "", r)));
+  for (const t of TASKS.filter(t => (GUIDES[t.id] || [])[0] === team).sort((a, b) => a.due.localeCompare(b.due))) {
+    const li = el("li"); li.append(el("strong", "", `${nice(t.due)}, ${t.owner}: `), t.task, el("div", "hint", "Done when: " + GUIDES[t.id][1])); dl.append(li);
+  }
+  d.append(el("summary", "", team), el("p", "", goal), el("h3", "", "How we work"), ul, el("h3", "", "Deadlines"), dl);
+  subteams.append(d);
+}
+
+// Calendar file: each open deadline with a reminder the day before, plus a Sunday availability reminder.
+$("ics").onclick = () => {
+  const ymd = d => d.replace(/-/g, ""), esc = s => s.replace(/([\;,])/g, "\\$1");
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+  const ev = (uid, start, title, extra, trigger) => ["BEGIN:VEVENT", "UID:" + uid + "@cosmo", "DTSTAMP:" + stamp, start, ...extra, "SUMMARY:" + esc(title),
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(title), "TRIGGER:" + trigger, "END:VALARM", "END:VEVENT"];
+  const sunday = new Date(today() + "T12:00"); sunday.setDate(sunday.getDate() + (7 - sunday.getDay()) % 7);
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Cosmobotics//Task Checker//EN",
+    ...mine().filter(t => t.due >= today()).flatMap(t => ev(t.id, "DTSTART;VALUE=DATE:" + ymd(t.due), "Due: " + t.task, [], "-PT6H")),
+    ...ev("avail-" + $("member").value.replace(/ /g, ""), "DTSTART:" + ymd(local(sunday)) + "T180000", "Mark your Cosmo availability",
+      ["DURATION:PT15M", "RRULE:FREQ=WEEKLY;UNTIL=" + ymd(LAST_DATE) + "T235959"], "PT0S"),
+    "END:VCALENDAR"];
+  const a = el("a"); a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
+  a.download = "cosmo-deadlines.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("hrs").onchange = () => { $("hbox").hidden = !$("hrs").checked; summary(); };
 $("remote").onchange = () => { $("times").hidden = $("remote").checked; $("abox").hidden = !$("remote").checked; };
 
 async function shrink(file){
@@ -65,7 +197,8 @@ $("f").onsubmit = async ev => {
   ev.preventDefault();
   const say = t => $("msg").textContent = t;
   const files = [...$("photos").files];
-  const bad = problem(files); if (bad) return say(bad);
+  const bad = !$("member").value ? "Pick your name at the top." : !$("code").value ? "Enter the team code at the top." : problem(files);
+  if (bad) return say(bad);
   if (!SCRIPT_URL) return say("Not connected yet: the captain still needs to add the script URL.");
   $("go").disabled = true; say("Sending…");
   try {
@@ -78,9 +211,17 @@ $("f").onsubmit = async ev => {
     const r = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(body) })).json();
     if (!r.ok) throw new Error(r.error);
     say("Sent. The captain will review it.");
+    if (body.check && t) save(sentKey(), [...new Set([...(load(sentKey()) || []), t.id])]);
+    if (body.availability.length) save("avail-" + body.name, Object.assign(load("avail-" + body.name) || {}, Object.fromEntries(body.availability.map(x => [x.date, x.answer]))));
     rid = newId();
     ["note","work","photos","approx"].forEach(i => $(i).value = ""); $("check").checked = false;
     $("avail").querySelectorAll("select").forEach(s => s.value = "");
+    $("task").value = ""; $("task").onchange(); renderTasks(); renderAvail();
   } catch (e) { say("Couldn't send: " + e.message); }
   $("go").disabled = false;
 };
+
+const remembered = load("name");
+if (names.includes(remembered)) $("member").value = remembered;
+fillMember();
+show("t-tasks");

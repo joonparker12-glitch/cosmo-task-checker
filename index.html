@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cosmo Task Checker</title>
+<style>
+:root{color-scheme:light dark;--a:#e2591b}
+body{font:16px/1.5 system-ui,sans-serif;max-width:620px;margin:0 auto;padding:20px 16px 60px}
+h1{margin:0 0 4px}h2{font-size:17px;margin:24px 0 8px;border-bottom:2px solid var(--a)}
+label{display:block;margin:10px 0 0;font-size:14px}
+input,select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:9px;margin-top:3px}
+input[type=checkbox]{width:auto;margin-right:6px}
+button{font:600 17px system-ui;background:var(--a);color:#fff;border:0;border-radius:6px;padding:12px;width:100%;margin-top:20px}
+button:disabled{opacity:.5}[hidden]{display:none!important}
+li{margin-bottom:6px}.late{color:#d92d20;font-weight:600}#msg{font-weight:600}
+</style></head><body>
+<h1>Cosmo Task Checker</h1>
+<p>Send progress photos, ask for a check and log your hours in one go.</p>
+<form id="f">
+<label>Your name<select id="member" required></select></label>
+<label>Team code<input id="code" type="password" required autocomplete="off"></label>
+<h2>Your tasks</h2><ul id="list"><li>Pick your name.</li></ul>
+<h2>Task update</h2>
+<label>Task<select id="task"></select></label>
+<label><input type="checkbox" id="check">Ready for a check (send to my checker)</label>
+<label>Note<textarea id="note" rows="3" maxlength="1000"></textarea></label>
+<label>Photos (up to 3)<input id="photos" type="file" accept="image/*" multiple></label>
+<h2><label><input type="checkbox" id="hrs">Also log hours</label></h2>
+<div id="hbox" hidden>
+<label>Sub-team<select id="team"><option>Build</option><option>Design</option><option>Programming</option><option>Outreach</option><option>Documentation</option><option>Leadership</option></select></label>
+<label><input type="checkbox" id="remote">Done remotely</label>
+<label>Date<input type="date" id="date"></label>
+<div id="times"><label>Arrived<input type="time" id="start"></label><label>Left<input type="time" id="end"></label>
+<label><input type="checkbox" id="next">Left the next morning</label></div>
+<label id="abox" hidden>About how many hours?<input type="number" id="approx" min="0.25" max="20" step="0.25"></label>
+<label>What you worked on (one per line)<textarea id="work" rows="3" maxlength="1500"></textarea></label>
+</div>
+<h2>Attendance availability</h2>
+<div id="avail"></div>
+<button id="go">Send</button>
+<p id="msg" role="status"></p>
+</form>
+<script src="config.js"></script>
+<script src="tasks.js"></script>
+<script src="app.js"></script>
+</body></html>

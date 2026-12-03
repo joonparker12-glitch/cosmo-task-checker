@@ -8,7 +8,7 @@ const TASKS = [
  },
  {
   "id": "T02",
-  "owner": "Samuel",
+  "owner": "Vishwa",
   "task": "Code the drivetrain",
   "due": "2026-12-05",
   "checker": "Marc"
@@ -155,7 +155,7 @@ const TASKS = [
  },
  {
   "id": "T11",
-  "owner": "Samuel",
+  "owner": "Vishwa",
   "task": "Voltage efficiency plan: power budget, current limits, battery rotation, voltage sag test",
   "due": "2026-12-08",
   "checker": "Marc"
@@ -379,7 +379,7 @@ const TASKS = [
  },
  {
   "id": "T37",
-  "owner": "Samuel",
+  "owner": "Vishwa",
   "task": "Refine drivetrain code and check the voltage plan against match logs",
   "due": "2026-12-20",
   "checker": "Marc"

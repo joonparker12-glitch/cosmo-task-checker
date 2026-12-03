@@ -2,7 +2,7 @@
 // (Execute as: Me. Who has access: Anyone). Set the script property TEAM_CODE.
 const TEAMS = ["Build","Design","Programming","Outreach","Documentation","Leadership"];
 const NAMES = ["Andrew","Anvitha","David","Haven","Jeremy","Joon","Joshua","Kaan","Kennedy","Lasaya","Marc",
-  "Max Lim","Maya","Nithin","Noyan","Reaya","Rohan","Rylee","Samuel","Sophia","Sy","Vishwa"];
+  "Max Lim","Maya","Nithin","Noyan","Reaya","Rohan","Rylee","Sophia","Sy","Vishwa"];
 
 function setup() {
   const p = PropertiesService.getScriptProperties();

@@ -4,12 +4,21 @@ const opt = (v, t) => new Option(t, v);
 const names = [...new Set(TASKS.map(t => t.owner))].sort();
 $("member").append(opt("", "Choose your name"), ...names.map(n => opt(n, n)));
 $("date").value = local(new Date());
-for (const d of DATES.filter(d => d >= local(new Date()))) {
+const short = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+let week, grid;
+for (let d = new Date(local(new Date()) + "T12:00"); local(d) <= LAST_DATE; d.setDate(d.getDate() + 1)) {
+  const mon = new Date(d); mon.setDate(d.getDate() - (d.getDay() + 6) % 7);
+  if (local(mon) !== week) {
+    const box = document.createElement("details"), title = document.createElement("summary");
+    box.open = !week; week = local(mon); title.textContent = "Week of " + short(mon);
+    grid = document.createElement("div"); grid.className = "days";
+    box.append(title, grid); $("avail").append(box);
+  }
   const l = document.createElement("label");
-  l.textContent = new Date(d + "T12:00").toDateString().slice(0, 10);
-  const s = document.createElement("select"); s.dataset.date = d;
+  l.textContent = d.toDateString().slice(0, 10);
+  const s = document.createElement("select"); s.dataset.date = local(d);
   s.append(opt("", "No answer"), ...["Yes","Late","Maybe","No"].map(v => opt(v, v)));
-  l.append(s); $("avail").append(l);
+  l.append(s); grid.append(l);
 }
 const answers = () => [...$("avail").querySelectorAll("select")].filter(s => s.value).map(s => ({date: s.dataset.date, answer: s.value}));
 let rid = newId();

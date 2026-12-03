@@ -14,7 +14,7 @@ Upload these files to a repository, then Settings > Pages > Deploy from branch `
 
 ## Where things go
 - Submissions and check requests: the "Cosmo Task Checker submissions" sheet. Photos: the private Drive folder "Cosmo task photos".
-- Availability: the "Availability" tab of the same sheet; the newest answer per name and date counts. Edit dates in `config.js`.
+- Availability: the "Availability" tab of the same sheet; the newest answer per name and date counts. Every day is listed by week up to `LAST_DATE` in `config.js`.
 - Hours: emailed to the captain in the format the hours log imports into "Waiting for approval".
 - Task list: edit `tasks.js`.
 

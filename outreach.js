@@ -6,14 +6,86 @@ const AWARDS = {
 };
 // [award, project, owner, purpose, impact to measure, framing]
 const OUTREACH = [
-  ["Reach","Weekly STEM class at Foundation Communities","Haven","Give learners steady access to robotics and bring new people into FIRST.","Attendance, repeat attendance, new volunteers or mentors, a new FLL team or coach.","We saw __ learners without a regular robotics class, ran __ weekly sessions, and recruited __ new to FIRST."],
-  ["Reach","Touch-to-build kit with Texas School for the Blind","Rylee","Make robot building usable without sight and invite new families and staff into FIRST.","Students reached, kit changes made from their feedback, adults newly involved.","Building kits assume sight, so we co-tested ours with __ users, changed __ things and recruited __."],
-  ["Reach","Build-and-code nights with iACT refugee youth","Rylee","Lower the language barrier to a first robotics experience.","Youth attending, repeat attendance, guide languages, new volunteers or families.","Written instructions shut people out, so we built picture-first guides and ran __ nights; __ joined FIRST."],
-  ["Reach","Austin Public Library demos with a FIRST sign-up table","Maya","Make FIRST visible and turn interest into members, coaches or volunteers.","People at demos, interested families, follow-ups, new recruits.","At __ library demos we met __ people, followed up with __ and __ joined."],
-  ["Reach","Hands-on activity with Girlstart","Lasaya","Introduce hands-on engineering and point interested people to FIRST.","Participants, new volunteers or mentors, follow-up requests.","We led an activity for __ participants and connected __ to a FIRST program."],
-  ["Connect","Austin engineer sessions and design reviews","Reaya","Develop member skills through relationships with engineers.","Learning goals met, sessions held, recurring mentors, changes made from advice.","Our goal was to learn __; engineer __ taught us __, and we changed __."],
-  ["Sustain","Local business sponsorship","Rohan","Fund this season and the next one.","Dollars raised, returning sponsors, season costs covered.","We need $__ per season; we contacted __, raised $__ and track it monthly."],
-  ["Sustain","Flex Crew open roles (inside the team)","Anvitha","Balance workload around availability and train future leads.","On-time task rate before and after, members cross-trained, roles filled, successors named.","Work piled on a few people, so we opened __ roles, cross-trained __ members and moved on-time tasks from __% to __%."]
+ [
+  "Reach",
+  "Weekly robotics club at Foundation Communities that becomes an FLL team",
+  "Haven",
+  "Turn visits into a team the community keeps running.",
+  "Students, repeat attendance, adult recruited as FLL coach, team registered.",
+  "Families at __ had no robotics program; we ran __ weekly sessions for __ students and recruited __ as coach, so a new FLL team now competes."
+ ],
+ [
+  "Reach",
+  "Touch-to-build kit co-designed with Texas School for the Blind students",
+  "Rylee, Sophia",
+  "Make robot building usable without sight.",
+  "Students reached, changes made from their feedback, staff or families new to FIRST.",
+  "Building kits assume sight, so we co-tested ours with __ students, changed __ things and published it for any team."
+ ],
+ [
+  "Reach",
+  "Picture-first build nights with iACT refugee youth",
+  "Lasaya",
+  "Remove the language barrier to a first robotics experience.",
+  "Youth attending, repeat attendance, languages, families or volunteers new to FIRST.",
+  "Written instructions shut out new English speakers, so we built picture-first guides and ran __ nights for __ youth."
+ ],
+ [
+  "Reach",
+  "Library demos with a FIRST sign-up table and one-week follow-up",
+  "Maya",
+  "Turn public interest into new members, coaches and volunteers.",
+  "People at demos, sign-ups, follow-ups, people who joined.",
+  "At __ demos we met __ people; we followed up with all __ sign-ups and __ joined FIRST."
+ ],
+ [
+  "Reach",
+  "Recruit Austin engineers new to FIRST as event judges and refs",
+  "Lasaya",
+  "Grow the volunteer base Austin events depend on.",
+  "Volunteers new to FIRST and the events they served.",
+  "Austin events run short of volunteers; we recruited __ engineers new to FIRST who served at __ events."
+ ],
+ [
+  "Connect",
+  "Engineer mentor sessions, each producing a documented change",
+  "Reaya",
+  "Build member skills through engineers.",
+  "Learning goals met, sessions, recurring mentors, changes made.",
+  "Our goal was to learn __; __ showed us __, and we changed __ (result: __)."
+ ],
+ [
+  "Connect",
+  "Cosmo Open Parts Library: free CAD and build guides from our V2",
+  "Sy",
+  "Share what we learned so rookie teams build faster.",
+  "Parts published, teams using them, problems they solved.",
+  "We published __ parts; __ teams used them, including __, who fixed __."
+ ],
+ [
+  "Sustain",
+  "Local business sponsorship",
+  "Rohan",
+  "Fund this season and the next.",
+  "Dollars raised, returning sponsors, season costs covered.",
+  "Our season costs $__; we contacted __, raised $__ and track spending monthly."
+ ],
+ [
+  "Sustain",
+  "Flex Crew open roles (inside the team)",
+  "Anvitha",
+  "Balance workload and train future leads.",
+  "On-time task rate before and after, members cross-trained, successors named.",
+  "Work piled on a few people, so we opened __ roles, cross-trained __ members and moved on-time tasks from __% to __%."
+ ],
+ [
+  "Sustain",
+  "Winter skills course in CAD and code",
+  "Anvitha",
+  "Keep a pipeline of trained members for next season.",
+  "Attendees, who joined, skills taught.",
+  "We taught __ prospective members over __ sessions; __ joined the team."
+ ]
 ];
 const FLEX_RULES = [
   "Your own overdue tasks come first. Claim a role only when you are caught up.",
@@ -34,5 +106,6 @@ const ROLES = [
   ["F07","Class and demo helper","Help run sessions with an adult lead.","Reach","2-4","Check partner rules"],
   ["F08","Sponsor researcher","Find businesses and draft contact notes for review.","Finance","1-2","New"],
   ["F09","CAD ladder: next bot","Climb 4 steps: measure and model a part, draw it, improve and print it, own a next-bot concept.","Design","2","Learning"],
+  ["F11","Open Parts Library helper","Clean up CAD and photograph build steps for a published part.","Design","1-2","New"],
   ["F10","Role board lead","Post roles, track who is trained, report weekly.","Sustain","1","Organizer"]
 ];

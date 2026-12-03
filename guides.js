@@ -1,97 +1,475 @@
 // Guidelines shown on the site. TEAMS: how each sub-team works. GUIDES: [sub-team, done when, send as proof] per task ID.
 const SUBTEAMS = {
   "Leadership": ["Keep owners, dates and priorities clear.", ["Confirm each owner knows their next deadline.", "Answer check requests within 2 days.", "Write down every decision and who acts on it."]],
-  "Build": ["Make the robot reliable, then prove it with test logs.", ["Power off and unplug the battery before wiring or reaching into mechanisms.", "Wear eye protection when cutting, drilling or testing the shooter.", "Log each test run as pass or fail with the cause.", "A mechanism is not done until it passes its clean-cycle target."]],
-  "Programming": ["Working, tested code that the build team can rely on.", ["Commit and push after every session with a clear message.", "Test on blocks before testing on the field.", "Record the values you tune so they can be restored.", "Call out loud before enabling the robot."]],
-  "Design": ["Parts and kits that people can actually use.", ["When robot CAD is done, climb the CAD ladder or claim a Flex Crew role.", "Save CAD with a version number.", "Photograph every prototype before changing it.", "Write down what a tester struggled with and what you changed."]],
-  "Reach": ["Bring new people into FIRST and count them.", ["Get Joon's approval on the idea before contacting anyone.", "Name an adult lead for every partner, and keep them copied on messages.", "Record date, hours, people reached and new recruits."]],
+  "Build": ["Make the robot reliable, then prove it with test logs.", ["Power off and unplug the battery before wiring or reaching into mechanisms.", "Wear eye protection when cutting, drilling or testing the shooter.", "Log each test run as pass or fail with the cause.", "Every failure gets a CASR entry: constraint, analysis, solution, redundancy.", "Each change goes in the version table with a measured result.", "A mechanism is not done until it passes its clean-cycle target."]],
+  "Programming": ["Working, tested code that the build team can rely on.", ["Commit and push after every session with a clear message.", "Test on blocks before testing on the field.", "Record the values you tune so they can be restored.", "Every feature needs a number: success rate, error, or before and after.", "Call out loud before enabling the robot."]],
+  "Design": ["Parts and kits that people can actually use.", ["When robot CAD is done, work on the Open Parts Library, the kit, the CAD ladder or a Flex Crew role.", "Save CAD with a version number.", "Photograph every prototype before changing it.", "Write down what a tester struggled with and what you changed."]],
+  "Reach": ["Bring new people into FIRST and count them.", ["Get Joon's approval on the idea before contacting anyone.", "Name an adult lead for every partner, and keep them copied on messages.", "File volunteer applications early; they take time.", "Ask permission before photographing anyone.", "Count people new to FIRST: Reach requires recruitment.", "Record date, hours, people reached and new recruits."]],
   "Connect": ["Learn from engineers and show how it changed the robot or the team.", ["Write your learning goals before each session.", "Keep a mentor or parent copied on emails to outside adults.", "After each session, write one change the team will make."]],
   "Sustain": ["Show the team will keep running after this season.", ["Give every target a number, a date and an owner.", "Review monthly and record what changed.", "Name a successor for each lead role."]],
-  "Outreach": ["Real partnerships with feedback to show for them.", ["Get Joon's approval before contacting a new partner.", "Have an adult lead for every contact and visit.", "File volunteer applications early; they take time.", "Ask permission before photographing anyone."]],
   "Finance": ["Fund the season and account for every dollar.", ["Log each contact, the date, the ask and the answer.", "An adult handles money and signs anything.", "Follow up within a week."]],
   "Documentation": ["A portfolio and script backed by real numbers.", ["Back every claim with a number, photo or log.", "The portfolio limit is 15 pages.", "Date every photo and note."]],
   "Presentation": ["Know what every sub-team did well enough to explain it unaided.", ["Ask each sub-team lead to teach you, then explain it back.", "Keep one page of numbers per sub-team.", "The lead signs off before you count a topic as learned."]]
 };
 const GUIDES = {
-T79:["Sustain","The role list is approved and every claim has a yes or no each Sunday.","Screenshot of the Open roles tab."],
-T80:["Design","The role board is current and each designer has modeled one existing part from measurements.","Screenshot of the board and the CAD models."],
-T81:["Sustain","The starting on-time task rate is written down and the first weekly review has changes listed.","Screenshot of the baseline and review notes."],
-T01:["Leadership","Everyone has seen the plan, owners are confirmed, and each subsystem test has a written pass mark.","Screenshot of the shared message and the list of pass marks."],
-T02:["Programming","The robot drives forward, strafes and turns correctly from the gamepad on the field.","Short note with the commit link and a photo of the test."],
-T03:["Finance","30 businesses listed with contact and ask amount, plus a 1-page sponsor sheet.","Screenshot of the list and the sheet."],
-T04:["Design","Wheel molds are made and ready to pour.","Photo of the finished molds."],
-T69:["Reach","3 ideas on the Ideas tab, each with a number, a partner or place and a first step.","Screenshot of your 3 rows."],
-T70:["Reach","3 ideas on the Ideas tab, each with a number, a partner or place and a first step.","Screenshot of your 3 rows."],
-T71:["Connect","3 ideas on the Ideas tab, each with a number, a partner or place and a first step.","Screenshot of your 3 rows."],
-T72:["Sustain","3 ideas on the Ideas tab, each with a number, a partner or place and a first step.","Screenshot of your 3 rows."],
-T73:["Design","3 ideas on the Ideas tab, each with a number, a partner or place and a first step.","Screenshot of your 3 rows."],
-T74:["Design","3 ideas on the Ideas tab, each with a number, a partner or place and a first step.","Screenshot of your 3 rows."],
-T75:["Outreach","3 partner ideas on the Ideas tab, each with a number and a first step.","Screenshot of your 3 rows."],
-T76:["Outreach","3 event ideas on the Ideas tab, each with a number and a first step.","Screenshot of your 3 rows."],
-T77:["Finance","3 fundraising ideas on the Ideas tab, each with a dollar goal and a first step.","Screenshot of your 3 rows."],
-T05:["Build","The turret turns through its full range with no wire snagging, pulling or rubbing.","Photos at both ends of travel."],
-T06:["Build","The V2 undershooter is assembled, mounted and moves freely by hand.","Photos from the front and side."],
-T07:["Build","Silicone wheels and surgical tubing are on the intake and spin without rubbing.","Photo of the mounted intake."],
-T08:["Programming","Pedro follower values are tuned and a test path ends where expected, run after run.","Note with the tuned values and error seen."],
-T09:["Outreach","Approved first emails sent to all 3 partners and an adult lead named for each.","Screenshots of sent emails."],
-T57:["Presentation","You explain V2, intake, undershooter and turret, 2 minutes each, without notes.","Note saying who listened and what you missed."],
-T62:["Presentation","You explain V2, intake, undershooter and turret, 2 minutes each, without notes.","Note saying who listened and what you missed."],
-T78:["Leadership","Every idea is marked Approved, Revise or Not now.","Screenshot of the Ideas tab."],
-T10:["Build","Undershooter, intake and turret work together on one robot.","Photos of the full robot."],
-T11:["Programming","Written power budget, current limits, battery rotation and a recorded voltage sag test.","Photo of the plan and test readings."],
-T12:["Programming","A jam is detected from current and the intake reverses on its own without stalling.","Note on the threshold and a test result."],
-T13:["Reach","1 flyer finished, 6 posts scheduled and requests sent to 5 libraries or schools (after approval).","Screenshots of flyer, schedule and requests."],
-T14:["Finance","At least 10 businesses contacted and 3 conversations booked.","Screenshot of your contact log."],
-T15:["Documentation","Outline with a section for each award and a folder of dated photos and notes.","Screenshot of the outline."],
-T58:["Presentation","You explain drivetrain, Pedro paths, LUT, PID, anti-stall and the voltage plan in plain words.","Note saying who listened and what you missed."],
-T63:["Presentation","You explain drivetrain, Pedro paths, LUT, PID, anti-stall and the voltage plan in plain words.","Note saying who listened and what you missed."],
-T16:["Build","20 clean intake cycles in a row, with every jam logged.","Photo of the test log."],
-T17:["Build","20 clean undershooter cycles in a row, with every failure logged.","Photo of the test log."],
-T18:["Programming","The turret lines up on the target on its own from several field positions.","Note listing positions tried and results."],
-T19:["Reach","Applications filed by members 16+ with a parent aware, and a weekly class pitched.","Screenshot of the confirmation and pitch."],
-T20:["Connect","12 learning goals written and 15 Austin engineers emailed with an adult copied.","Screenshot of goals and send list."],
-T21:["Sustain","6 measured targets, 5 risks with fixes and a successor for every lead role.","Screenshot of the plan."],
-T59:["Presentation","You explain the CAD choices, silicone molding and the kit project.","Note saying who listened and what you missed."],
-T64:["Presentation","You explain the CAD choices, silicone molding and the kit project.","Note saying who listened and what you missed."],
-T22:["Programming","The lookup table covers your shooting distances and PID holds speed without big swings.","Photo of the table and tuned values."],
-T23:["Documentation","A 5-minute script covering every sub-team with at least 2 real numbers each.","Screenshot of the script and your timed run."],
-T24:["Build","Every subsystem has a pass/fail entry, and each failure was fixed and retested.","Photo of the log."],
-T25:["Build","Wiring passes after full runs, and the pre-match checklist and pack list are written.","Photos of wiring, checklist and pack list."],
-T26:["Programming","Autonomous paths are written and run on the field.","Note with runs tried and runs that succeeded."],
-T27:["Design","1 kit with 12 parts or fewer, Braille labels and silicone textures.","Photos of the kit laid out."],
-T28:["Design","1 large-print page and a text version that reads well with a screen reader.","Photo of the page and the text file name."],
-T29:["Outreach","Both partners contacted after approval and required volunteer applications started.","Screenshots of messages and applications."],
-T30:["Presentation","You explain Reach, Connect, Sustain and Finance, 2 minutes each, to Lasaya and Rohan.","Note with their feedback."],
-T31:["Sustain","A tracker for all 6 targets with this week's numbers filled in.","Screenshot of the tracker."],
-T32:["Leadership","Robot readiness reviewed and driver feedback written down.","Note listing top fixes."],
-T33:["Leadership","One full mock judging session held, with written feedback.","Note with the feedback."],
-T60:["Presentation","18 of 20 correct on the quiz; retake until you pass.","Photo of your score."],
-T65:["Presentation","18 of 20 correct on the quiz; retake until you pass.","Photo of your score."],
-T34:["Leadership","Meet problems listed, each with an owner and a date.","Screenshot of the fix list."],
-T35:["Programming","Auto paths and alignment updated from meet problems and retested.","Note on what changed and test results."],
-T36:["Programming","LUT, PID and anti-stall retuned using match data.","Note with before and after values."],
-T37:["Programming","Drivetrain code refined and the voltage plan compared with match logs.","Note with commit link and findings."],
-T42:["Finance","At least $1,000 raised and a spending report written.","Screenshot of the report (no account numbers)."],
-T38:["Build","The weakest subsystems are fixed and the full robot retested.","Photo of the retest log."],
-T39:["Build","Spare undershooter parts made and labeled.","Photo of the labeled spares."],
-T40:["Build","Spare silicone wheels and tubing ready to swap.","Photo of the spares."],
-T41:["Design","Kit and robot CAD pages finished for the portfolio.","Screenshot of the pages."],
-T43:["Build","Known wiring problems fixed and retested.","Photos and a note on each fix."],
-T44:["Reach","First class held with 10+ students and 2 new volunteers or mentors signed up.","Attendance count and permitted photos."],
-T45:["Reach","12 posts total and 2 public demos reaching 40+ people.","Screenshot of posts and headcounts."],
-T46:["Connect","2 engineer-led sessions held, 2 recurring mentors secured and a portfolio page written.","Screenshot of notes and the page."],
-T47:["Sustain","2 monthly reviews with changes made, and a portfolio page.","Screenshot of reviews and the page."],
-T48:["Outreach","Workshop with 8+ participants, 5 feedback responses and 3 improvements listed.","Headcount, feedback summary and permitted photos."],
-T49:["Outreach","Every outreach event logged with date, hours, people reached, recruits and adult lead.","Screenshot of the log."],
-T61:["Presentation","Each sub-team lead signs off that you know the changes since the meet.","Note naming who signed off."],
-T66:["Presentation","Each sub-team lead signs off that you know the changes since the meet.","Note naming who signed off."],
-T50:["Design","Kit version 2 reflects workshop feedback and the portfolio layout is set.","Photos of version 2 and the layout."],
-T51:["Documentation","A complete portfolio draft, 15 pages or fewer, ready for review.","Screenshot of the page overview."],
-T52:["Leadership","Robot and match strategy reviewed, with final changes agreed.","Note listing the decisions."],
-T53:["Documentation","3 full mock interviews with David and 18 of 20 random questions answered.","Note with your scores."],
-T54:["Documentation","Final slides done and 18 of 20 random questions answered.","Screenshot of slides and score."],
-T55:["Leadership","Final portfolio and judging review completed with feedback sent.","Note with the feedback."],
-T56:["Leadership","Every must-fix item is closed or has a backup plan before Jan 16.","Note with the go or no-go decision."],
-T67:["Finance","25 businesses contacted and $3,000 total raised.","Screenshot of the log and total."],
-T68:["Reach","6 weekly classes, 25 students, 3 new volunteers and 1 new FLL team started or coach recruited.","Counts for each target and permitted photos."]
+"K01": [
+"Leadership",
+"Every owner has confirmed their tasks and each subsystem has a written pass mark.",
+"Screenshot of confirmations and the pass-mark list."
+],
+"K02": [
+"Connect",
+"3 ideas entered with award, number and first step.",
+"Screenshot of your 3 rows."
+],
+"K03": [
+"Design",
+"3 ideas entered with award, number and first step.",
+"Screenshot of your 3 rows."
+],
+"K04": [
+"Design",
+"3 ideas entered with award, number and first step.",
+"Screenshot of your 3 rows."
+],
+"K05": [
+"Finance",
+"List and sheet done.",
+"List and sheet."
+],
+"K06": [
+"Finance",
+"3 ideas entered with award, number and first step.",
+"Screenshot of your 3 rows."
+],
+"K07": [
+"Programming",
+"Robot drives, strafes and turns correctly from the gamepad.",
+"Commit link and a test photo."
+],
+"K08": [
+"Reach",
+"3 ideas entered with award, number and first step.",
+"Screenshot of your 3 rows."
+],
+"K09": [
+"Reach",
+"3 ideas entered with award, number and first step.",
+"Screenshot of your 3 rows."
+],
+"K10": [
+"Reach",
+"3 ideas entered with award, number and first step.",
+"Screenshot of your 3 rows."
+],
+"K11": [
+"Reach",
+"3 ideas entered with award, number and first step.",
+"Screenshot of your 3 rows."
+],
+"K12": [
+"Sustain",
+"3 ideas entered with award, number and first step.",
+"Screenshot of your 3 rows."
+],
+"K13": [
+"Build",
+"Undershooter mounted and moving freely; version entry written.",
+"Photos and the version-table row."
+],
+"K14": [
+"Build",
+"Intake spins without rubbing; build values recorded.",
+"Photo and the recorded values."
+],
+"K15": [
+"Build",
+"Turret turns its full range both ways with no rubbing; every wire labeled.",
+"Photos at both ends of travel and a simple wiring diagram."
+],
+"K16": [
+"Leadership",
+"Every idea is marked Approved, Revise or Not now.",
+"Screenshot of the Ideas tab."
+],
+"K17": [
+"Presentation",
+"Explained without notes.",
+"Who listened and what you missed."
+],
+"K18": [
+"Presentation",
+"Explained without notes.",
+"Who listened and what you missed."
+],
+"K19": [
+"Programming",
+"Tuned values saved; average error over 5 runs recorded.",
+"Tuned values and the error table."
+],
+"K20": [
+"Reach",
+"Emails sent after approval; adult lead named for each partner.",
+"Screenshots of sent emails."
+],
+"K21": [
+"Sustain",
+"Role list approved; each claim answered by Sunday night.",
+"Screenshot of the Open roles tab."
+],
+"K22": [
+"Build",
+"All subsystems work together; weight and size recorded.",
+"Photos of the full robot and the numbers."
+],
+"K23": [
+"Documentation",
+"Outline done; dated evidence folder set up.",
+"Outline screenshot."
+],
+"K24": [
+"Finance",
+"10+ contacted, 3 booked; budget chart done.",
+"Contact log and chart."
+],
+"K25": [
+"Presentation",
+"Explained in plain words.",
+"Who listened and what you missed."
+],
+"K26": [
+"Presentation",
+"Explained in plain words.",
+"Who listened and what you missed."
+],
+"K27": [
+"Programming",
+"Written budget and limits; sag test recorded under full load.",
+"The plan and test readings."
+],
+"K28": [
+"Programming",
+"Jams clear automatically in testing; threshold recorded.",
+"Threshold, test count and jams cleared."
+],
+"K29": [
+"Reach",
+"Flyer done, posts scheduled, 5 requests sent.",
+"Flyer, schedule and requests."
+],
+"K30": [
+"Build",
+"20 clean shots; hit rate recorded at 3 distances.",
+"Photo of the test log."
+],
+"K31": [
+"Build",
+"20 clean cycles in a row; jam rate and cycle time recorded.",
+"Photo of the test log."
+],
+"K32": [
+"Connect",
+"Goals written; 15 tailored emails sent with an adult copied.",
+"Goals list and send list."
+],
+"K33": [
+"Design",
+"Role board current; each designer modeled one part from measurements.",
+"Board screenshot and CAD models."
+],
+"K34": [
+"Presentation",
+"Explained without notes.",
+"Who listened and what you missed."
+],
+"K35": [
+"Presentation",
+"Explained without notes.",
+"Who listened and what you missed."
+],
+"K36": [
+"Programming",
+"Turret aligns automatically; accuracy recorded at 5 positions.",
+"Table of positions and results."
+],
+"K37": [
+"Reach",
+"Applications filed; weekly club proposed with dates.",
+"Confirmations and the pitch."
+],
+"K38": [
+"Sustain",
+"Plan written with numbers, dates and owners.",
+"The plan."
+],
+"K39": [
+"Design",
+"Every subsystem labeled with one measured number.",
+"The overview page."
+],
+"K40": [
+"Documentation",
+"Script timed at 5 minutes.",
+"Script and timed run."
+],
+"K41": [
+"Programming",
+"LUT covers all shooting distances; RPM drop and recovery measured.",
+"LUT, PID values and the RPM numbers."
+],
+"K42": [
+"Build",
+"Every subsystem tested; each failure has a CASR entry and a retest.",
+"The log and CASR entries."
+],
+"K43": [
+"Build",
+"Checklist and pack list used at practice; swap times measured.",
+"Checklist, pack list and the table."
+],
+"K44": [
+"Design",
+"Kit built and assembled blindfolded by 2 members; problems listed.",
+"Photos and the problem list."
+],
+"K45": [
+"Leadership",
+"One full mock interview held with written feedback.",
+"Feedback notes."
+],
+"K46": [
+"Leadership",
+"Readiness reviewed; top 5 fixes written with owners.",
+"Note listing fixes and owners."
+],
+"K47": [
+"Presentation",
+"Passed.",
+"Score photo."
+],
+"K48": [
+"Presentation",
+"Explained; their feedback recorded.",
+"Feedback note."
+],
+"K49": [
+"Presentation",
+"Passed.",
+"Score photo."
+],
+"K50": [
+"Programming",
+"Each path run 10 times with success rate recorded.",
+"Success-rate table."
+],
+"K51": [
+"Reach",
+"Both partners contacted; applications started.",
+"Messages and application screenshots."
+],
+"K52": [
+"Sustain",
+"Tracker live with this week's numbers.",
+"Tracker screenshot."
+],
+"K53": [
+"Sustain",
+"Baseline recorded; review held with changes listed.",
+"Baseline and review notes."
+],
+"K54": [
+"Documentation",
+"Iteration entry written for the meet; every fix has an owner and date.",
+"The iteration page and fix list."
+],
+"K55": [
+"Design",
+"All 3 versions done and tested by a member who has not seen the kit.",
+"The 3 guide files."
+],
+"K56": [
+"Build",
+"One calculation worked out and checked against a measurement.",
+"The worked calculation with the measured value."
+],
+"K57": [
+"Connect",
+"3 parts published publicly with guides.",
+"Library page and download links."
+],
+"K58": [
+"Programming",
+"Diagram and failsafe logic written so a judge can follow them.",
+"The control page draft."
+],
+"K59": [
+"Programming",
+"Changes made; before/after success rates recorded.",
+"Before/after table."
+],
+"K60": [
+"Programming",
+"Retuned; before/after numbers recorded.",
+"Before/after values."
+],
+"K61": [
+"Finance",
+"$1,000 raised; spending report written.",
+"Report (no account numbers)."
+],
+"K62": [
+"Documentation",
+"Timeline and totals pulled from the logs.",
+"The page."
+],
+"K63": [
+"Programming",
+"Every sensor on the robot listed with lesson and use.",
+"The sensors table."
+],
+"K64": [
+"Sustain",
+"Every member listed with a deliverable and a new skill.",
+"The table."
+],
+"K65": [
+"Build",
+"Spares labeled; swap done in under 5 minutes.",
+"Photo of spares and the swap time."
+],
+"K66": [
+"Build",
+"Spares ready; swap time recorded.",
+"Photo of spares and the swap time."
+],
+"K67": [
+"Build",
+"Fixes made; full robot passes the subsystem log again.",
+"Before/after test log."
+],
+"K68": [
+"Build",
+"10 full runs without a wiring fault.",
+"Run log and photos of fixes."
+],
+"K69": [
+"Connect",
+"2 sessions held; each change written with before/after.",
+"Session notes and the changes."
+],
+"K70": [
+"Reach",
+"Session held with 10+ students; contacts collected with permission.",
+"Headcount and permitted photos."
+],
+"K71": [
+"Reach",
+"2 demos held; every sign-up followed up; joins counted.",
+"Headcounts, sign-ups and follow-up log."
+],
+"K72": [
+"Sustain",
+"Both reviews done; before/after rate recorded.",
+"Review notes and the rates."
+],
+"K73": [
+"Documentation",
+"Both tables done; every row has a reason and a number.",
+"The two tables (portfolio page)."
+],
+"K74": [
+"Presentation",
+"All leads signed off.",
+"Sign-off names."
+],
+"K75": [
+"Presentation",
+"All leads signed off.",
+"Sign-off names."
+],
+"K76": [
+"Reach",
+"Every event since Dec 1 logged with all fields.",
+"Screenshot of the Outreach log tab."
+],
+"K77": [
+"Connect",
+"3+ recurring mentors, each tied to a specific change.",
+"The mentor page."
+],
+"K78": [
+"Documentation",
+"Complete draft ready for review.",
+"Page overview."
+],
+"K79": [
+"Leadership",
+"Strategy and final changes agreed.",
+"Decision notes."
+],
+"K80": [
+"Documentation",
+"Passed.",
+"Slides and score."
+],
+"K81": [
+"Documentation",
+"Passed.",
+"Scores."
+],
+"K82": [
+"Leadership",
+"Review done; feedback sent to Kennedy and presenters.",
+"Feedback notes."
+],
+"K83": [
+"Leadership",
+"Every must-fix closed or has a backup plan.",
+"Go/no-go note."
+],
+"K84": [
+"Reach",
+"Night held with 10+ youth; guides used.",
+"Headcount, feedback and permitted photos."
+],
+"K85": [
+"Reach",
+"Session held; feedback collected; 3 changes listed for v2.",
+"Feedback summary and permitted photos."
+],
+"K86": [
+"Connect",
+"5 parts live; 5 teams confirm use or testing.",
+"Team list with what each used."
+],
+"K87": [
+"Design",
+"Changes made from feedback; files published.",
+"Before/after photos and the changes list."
+],
+"K88": [
+"Finance",
+"Targets met; every sponsor thanked with an update.",
+"Contact log, total and thank-you list."
+],
+"K89": [
+"Reach",
+"5 people new to FIRST signed up to volunteer.",
+"Names (first name only) and events."
+],
+"K90": [
+"Design",
+"Concept with sketches and the reasoning behind it.",
+"Sketches and reasoning page."
+],
+"K91": [
+"Reach",
+"All 3 targets met.",
+"Counts for each target and registration proof."
+],
+"K92": [
+"Sustain",
+"4 sessions held with 8+ attendees; who joined is counted.",
+"Attendance and joins."
+]
 };

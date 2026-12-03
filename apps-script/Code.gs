@@ -50,7 +50,7 @@ function doPost(e) {
       MailApp.sendEmail(owner, "COSMOHRS: " + d.name + " logged hours for " + h.date + " (#" + d.rid.slice(0,6) + ")",
         "COSMOHRS-BEGIN\n" + Utilities.base64EncodeWebSafe(JSON.stringify(entry), Utilities.Charset.UTF_8) + "\nCOSMOHRS-END");
     }
-    const avail = (d.availability || []).slice(0, 30).filter(a =>
+    const avail = (d.availability || []).slice(0, 120).filter(a =>
       /^\d{4}-\d{2}-\d{2}$/.test(a.date) && ["Yes","Late","Maybe","No"].indexOf(a.answer) >= 0);
     if (avail.length) {
       const ss = sheet.getParent();

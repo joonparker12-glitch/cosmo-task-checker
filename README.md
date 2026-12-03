@@ -4,8 +4,8 @@ One page where Cosmobotics members see their tasks, send progress photos, reques
 
 ## Connect the backend (captain, once)
 1. At script.google.com create a project and paste in `apps-script/Code.gs`.
-2. Project Settings > Script properties: add `TEAM_CODE` with a code you share only with the team.
-3. Run `setup` and approve the permissions (Sheets, Drive, send email).
+2. Save.
+3. Run `setup` and approve the permissions (Sheets, Drive, send email). It makes a random team code and emails it to you (also under Project Settings > Script properties).
 4. Deploy > New deployment > Web app. Execute as **Me**, access **Anyone**.
 5. Paste the `/exec` URL into `config.js`.
 

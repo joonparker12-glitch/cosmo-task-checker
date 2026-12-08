@@ -69,7 +69,7 @@ function renderTasks() {
     if (soon.length) $("remind").append(note("amber", `${soon.length} due in the next 3 days`, say(soon)));
     if (!late.length && !soon.length) {
       const n = open.find(t => daysUntil(t.due) >= 0);
-      $("remind").append(note("green", "Nothing urgent", n ? `Next: ${n.task} (${nice(n.due)})` : "No open deadlines."));
+      $("remind").append(note("green", "Nothing urgent", n ? `Next: ${n.task} (${nice(n.due)})` : "No open deadlines. Claim a Flex Crew role below so you keep contributing."));
     }
     const groups = [["Past deadline", t => tone(t) !== "green" && daysUntil(t.due) < 0], ["Due in the next 7 days", t => tone(t) !== "green" && daysUntil(t.due) >= 0 && daysUntil(t.due) <= 7],
       ["Later", t => tone(t) !== "green" && daysUntil(t.due) > 7], ["Check requested", t => tone(t) === "green"]];
@@ -159,13 +159,24 @@ $("member").onchange = () => {
 };
 
 $("frules").append(...FLEX_RULES.map(r => el("li", "", r)));
-for (const [award, need] of Object.entries(AWARDS)) {
-  $("outreach").append(el("h3", "", award + " Award"), el("p", "", need));
-  for (const [, project, owner, why, count, frame] of OUTREACH.filter(o => o[0] === award)) {
-    const d = el("details"); d.append(el("summary", "", project));
-    for (const [k, v] of [["Owner: ", owner], ["Purpose: ", why], ["Impact to count: ", count], ["How to frame it: ", frame]]) { const p = el("p"); p.append(el("strong", "", k), v); d.append(p); }
-    $("outreach").append(d);
+$("pipeline").append(...PIPELINE.map(([k, v]) => { const li = el("li"); li.append(el("strong", "", k + ": "), v); return li; }));
+$("judges").append(...JUDGES.map(r => el("li", "", r)));
+for (const [award, a] of Object.entries(AWARDS)) {
+  const d = el("details"); d.append(el("summary", "", `${award} Award (${a.cat})`));
+  const lead = el("p"); lead.append(el("strong", "", "Our owner: "), a.lead); d.append(lead);
+  d.append(el("h3", "", "Required")); const r = el("ul"); r.append(...a.req.map(x => el("li", "", x))); d.append(r);
+  if (a.enc.length) { d.append(el("h3", "", "Encouraged")); const e = el("ul"); e.append(...a.enc.map(x => el("li", "", x))); d.append(e); }
+  const o = el("p"); o.append(el("strong", "", "How we aim at it: "), a.ours); d.append(o);
+  const ex = OUTREACH.filter(x => x[0] === award);
+  if (ex.length) {
+    d.append(el("h3", "", "Example ideas to start your brainstorm (not assignments)"));
+    for (const [, idea, crit, who, often, depth, budget] of ex) {
+      const c = el("article", "card"); c.append(el("p", "title", idea));
+      for (const [k, v] of [["Meets: ", crit], ["Who and how many: ", who], ["How often: ", often], ["Depth: ", depth], ["Budget estimate: ", budget]]) { const p = el("p"); p.append(el("strong", "", k), v); c.append(p); }
+      d.append(c);
+    }
   }
+  $("awards").append(d);
 }
 const subteams = $("teams");
 for (const [team, [goal, rules]] of Object.entries(SUBTEAMS)) {

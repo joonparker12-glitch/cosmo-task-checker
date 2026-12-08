@@ -1,475 +1,465 @@
 // Guidelines shown on the site. TEAMS: how each sub-team works. GUIDES: [sub-team, done when, send as proof] per task ID.
 const SUBTEAMS = {
   "Leadership": ["Keep owners, dates and priorities clear.", ["Confirm each owner knows their next deadline.", "Answer check requests within 2 days.", "Write down every decision and who acts on it."]],
-  "Build": ["Make the robot reliable, then prove it with test logs.", ["Power off and unplug the battery before wiring or reaching into mechanisms.", "Wear eye protection when cutting, drilling or testing the shooter.", "Log each test run as pass or fail with the cause.", "Every failure gets a CASR entry: constraint, analysis, solution, redundancy.", "Each change goes in the version table with a measured result.", "A mechanism is not done until it passes its clean-cycle target."]],
+  "Build": ["Make the robot reliable, then prove it with test logs.", ["Kaan splits each build-crew task and posts who does what. Work it around the days you marked available.", "Productivity is what you finish, not the hours you log. Say what you finished in each update.", "Power off and unplug the battery before wiring or reaching into mechanisms.", "Wear eye protection when cutting, drilling or testing the shooter.", "Every failure gets a CASR entry: constraint, analysis, solution, redundancy.", "Each change goes in the version table with a measured result."]],
   "Programming": ["Working, tested code that the build team can rely on.", ["Commit and push after every session with a clear message.", "Test on blocks before testing on the field.", "Record the values you tune so they can be restored.", "Every feature needs a number: success rate, error, or before and after.", "Call out loud before enabling the robot."]],
-  "Design": ["Parts and kits that people can actually use.", ["When robot CAD is done, work on the Open Parts Library, the kit, the CAD ladder or a Flex Crew role.", "Save CAD with a version number.", "Photograph every prototype before changing it.", "Write down what a tester struggled with and what you changed."]],
-  "Reach": ["Bring new people into FIRST and count them.", ["Get Joon's approval on the idea before contacting anyone.", "Name an adult lead for every partner, and keep them copied on messages.", "File volunteer applications early; they take time.", "Ask permission before photographing anyone.", "Count people new to FIRST: Reach requires recruitment.", "Record date, hours, people reached and new recruits."]],
-  "Connect": ["Learn from engineers and show how it changed the robot or the team.", ["Write your learning goals before each session.", "Keep a mentor or parent copied on emails to outside adults.", "After each session, write one change the team will make."]],
-  "Sustain": ["Show the team will keep running after this season.", ["Give every target a number, a date and an owner.", "Review monthly and record what changed.", "Name a successor for each lead role."]],
+  "Design": ["Everyone contributes. With robot CAD done, pick a track: learn CAD, join an outreach award team, or join the build crew.", ["Claim your track on the Open roles board by Dec 9.", "CAD track: learn from an experienced member and model real parts from measurements.", "Save CAD with a version number.", "Your robot overview page supports the Design award."]],
+  "Reach": ["Grow the FIRST community and recruit people new to FIRST. Lead: Haven, with Maya and Rylee.", ["Brainstorm first. Ideas go to Lasaya, then to Joon for the final yes.", "No contact or spending before final approval. Keep an adult copied on every message.", "Count people reached on the low side and record how you counted.", "Required: recruit new teams, coaches, mentors or volunteers. Track each one.", "Ask permission before photographing anyone."]],
+  "Connect": ["Grow member skills through professionals. Lead: Reaya.", ["Required: a skills plan with learning goals and steps.", "Brainstorm first. Ideas go to Lasaya, then to Joon.", "Keep a mentor or parent copied on emails to outside adults.", "After each session, write one change the team made."]],
+  "Sustain": ["Show the team will keep running. Lead: Anvitha, with Rohan and Max Lim.", ["Required: long-term plans and how progress is measured and tracked.", "Brainstorm first. Ideas go to Lasaya, then to Joon.", "Give every goal a number, a date and an owner.", "Name a successor for each lead role."]],
   "Finance": ["Fund the season and account for every dollar.", ["Log each contact, the date, the ask and the answer.", "An adult handles money and signs anything.", "Follow up within a week."]],
   "Documentation": ["A portfolio and script backed by real numbers.", ["Back every claim with a number, photo or log.", "The portfolio limit is 15 pages.", "Date every photo and note."]],
   "Presentation": ["Know what every sub-team did well enough to explain it unaided.", ["Ask each sub-team lead to teach you, then explain it back.", "Keep one page of numbers per sub-team.", "The lead signs off before you count a topic as learned."]]
 };
 const GUIDES = {
-"K01": [
-"Leadership",
-"Every owner has confirmed their tasks and each subsystem has a written pass mark.",
-"Screenshot of confirmations and the pass-mark list."
-],
-"K02": [
-"Connect",
-"3 ideas entered with award, number and first step.",
-"Screenshot of your 3 rows."
-],
-"K03": [
-"Design",
-"3 ideas entered with award, number and first step.",
-"Screenshot of your 3 rows."
-],
-"K04": [
-"Design",
-"3 ideas entered with award, number and first step.",
-"Screenshot of your 3 rows."
-],
-"K05": [
+"M01": [
 "Finance",
 "List and sheet done.",
 "List and sheet."
 ],
-"K06": [
-"Finance",
-"3 ideas entered with award, number and first step.",
-"Screenshot of your 3 rows."
-],
-"K07": [
+"M02": [
 "Programming",
 "Robot drives, strafes and turns correctly from the gamepad.",
 "Commit link and a test photo."
 ],
-"K08": [
-"Reach",
-"3 ideas entered with award, number and first step.",
-"Screenshot of your 3 rows."
-],
-"K09": [
-"Reach",
-"3 ideas entered with award, number and first step.",
-"Screenshot of your 3 rows."
-],
-"K10": [
-"Reach",
-"3 ideas entered with award, number and first step.",
-"Screenshot of your 3 rows."
-],
-"K11": [
-"Reach",
-"3 ideas entered with award, number and first step.",
-"Screenshot of your 3 rows."
-],
-"K12": [
-"Sustain",
-"3 ideas entered with award, number and first step.",
-"Screenshot of your 3 rows."
-],
-"K13": [
+"M03": [
 "Build",
 "Undershooter mounted and moving freely; version entry written.",
 "Photos and the version-table row."
 ],
-"K14": [
+"M04": [
 "Build",
 "Intake spins without rubbing; build values recorded.",
 "Photo and the recorded values."
 ],
-"K15": [
+"M05": [
 "Build",
 "Turret turns its full range both ways with no rubbing; every wire labeled.",
 "Photos at both ends of travel and a simple wiring diagram."
 ],
-"K16": [
-"Leadership",
-"Every idea is marked Approved, Revise or Not now.",
-"Screenshot of the Ideas tab."
-],
-"K17": [
+"M06": [
 "Presentation",
 "Explained without notes.",
 "Who listened and what you missed."
 ],
-"K18": [
+"M07": [
 "Presentation",
 "Explained without notes.",
 "Who listened and what you missed."
 ],
-"K19": [
+"M08": [
 "Programming",
 "Tuned values saved; average error over 5 runs recorded.",
 "Tuned values and the error table."
 ],
-"K20": [
-"Reach",
-"Emails sent after approval; adult lead named for each partner.",
-"Screenshots of sent emails."
-],
-"K21": [
-"Sustain",
-"Role list approved; each claim answered by Sunday night.",
-"Screenshot of the Open roles tab."
-],
-"K22": [
+"M09": [
 "Build",
 "All subsystems work together; weight and size recorded.",
 "Photos of the full robot and the numbers."
 ],
-"K23": [
-"Documentation",
-"Outline done; dated evidence folder set up.",
-"Outline screenshot."
+"M10": [
+"Build",
+"Your assigned part is finished and tested.",
+"Photo and what you personally finished."
 ],
-"K24": [
+"M11": [
+"Build",
+"Your assigned part is finished and tested.",
+"Photo and what you personally finished."
+],
+"M12": [
+"Build",
+"Every build member knows their part by Tuesday afternoon.",
+"Message showing the split."
+],
+"M13": [
+"Build",
+"New pulleys installed, belts tensioned and the undershooter tested.",
+"Photos and what you personally finished."
+],
+"M14": [
+"Build",
+"Each build member has a part and the days they will work on it.",
+"The split and schedule."
+],
+"M15": [
+"Build",
+"Your assigned part is finished and tested.",
+"Photo and what you personally finished."
+],
+"M16": [
 "Finance",
 "10+ contacted, 3 booked; budget chart done.",
 "Contact log and chart."
 ],
-"K25": [
+"M17": [
+"Leadership",
+"Every member has the site link and knows their lead.",
+"Screenshot of the team message."
+],
+"M18": [
 "Presentation",
 "Explained in plain words.",
 "Who listened and what you missed."
 ],
-"K26": [
+"M19": [
 "Presentation",
 "Explained in plain words.",
 "Who listened and what you missed."
 ],
-"K27": [
+"M20": [
 "Programming",
 "Written budget and limits; sag test recorded under full load.",
 "The plan and test readings."
 ],
-"K28": [
+"M21": [
 "Programming",
 "Jams clear automatically in testing; threshold recorded.",
 "Threshold, test count and jams cleared."
 ],
-"K29": [
-"Reach",
-"Flyer done, posts scheduled, 5 requests sent.",
-"Flyer, schedule and requests."
-],
-"K30": [
+"M22": [
 "Build",
 "20 clean shots; hit rate recorded at 3 distances.",
 "Photo of the test log."
 ],
-"K31": [
+"M23": [
 "Build",
 "20 clean cycles in a row; jam rate and cycle time recorded.",
 "Photo of the test log."
 ],
-"K32": [
-"Connect",
-"Goals written; 15 tailored emails sent with an adult copied.",
-"Goals list and send list."
-],
-"K33": [
+"M24": [
 "Design",
-"Role board current; each designer modeled one part from measurements.",
-"Board screenshot and CAD models."
+"Your choice is claimed and Joon has said yes.",
+"Your claim."
 ],
-"K34": [
-"Presentation",
-"Explained without notes.",
-"Who listened and what you missed."
+"M25": [
+"Design",
+"Your choice is claimed and Joon has said yes.",
+"Your claim."
 ],
-"K35": [
-"Presentation",
-"Explained without notes.",
-"Who listened and what you missed."
-],
-"K36": [
+"M26": [
 "Programming",
 "Turret aligns automatically; accuracy recorded at 5 positions.",
 "Table of positions and results."
 ],
-"K37": [
-"Reach",
-"Applications filed; weekly club proposed with dates.",
-"Confirmations and the pitch."
+"M27": [
+"Build",
+"Your assigned part is finished.",
+"Photo and what you personally finished."
 ],
-"K38": [
-"Sustain",
-"Plan written with numbers, dates and owners.",
+"M28": [
+"Build",
+"Your assigned part is finished.",
+"Photo and what you personally finished."
+],
+"M29": [
+"Build",
+"Drivetrain assembled, wired and driving straight on the field.",
+"Photos, a drive test and what you personally finished."
+],
+"M30": [
+"Build",
+"Your assigned part is finished.",
+"Photo and what you personally finished."
+],
+"M31": [
+"Connect",
+"3 complete rows, every column filled.",
+"Your 3 rows."
+],
+"M32": [
+"Connect",
+"12 goals, each with steps and an owner.",
 "The plan."
 ],
-"K39": [
-"Design",
-"Every subsystem labeled with one measured number.",
-"The overview page."
-],
-"K40": [
+"M33": [
 "Documentation",
 "Script timed at 5 minutes.",
 "Script and timed run."
 ],
-"K41": [
+"M34": [
 "Programming",
 "LUT covers all shooting distances; RPM drop and recovery measured.",
 "LUT, PID values and the RPM numbers."
 ],
-"K42": [
+"M35": [
+"Reach",
+"3 complete rows, every column filled.",
+"Your 3 rows."
+],
+"M36": [
+"Reach",
+"3 complete rows, every column filled.",
+"Your 3 rows."
+],
+"M37": [
+"Reach",
+"3 complete rows, every column filled.",
+"Your 3 rows."
+],
+"M38": [
+"Sustain",
+"3 complete rows, every column filled.",
+"Your 3 rows."
+],
+"M39": [
+"Sustain",
+"2 complete rows.",
+"Your rows."
+],
+"M40": [
 "Build",
 "Every subsystem tested; each failure has a CASR entry and a retest.",
 "The log and CASR entries."
 ],
-"K43": [
+"M41": [
 "Build",
 "Checklist and pack list used at practice; swap times measured.",
 "Checklist, pack list and the table."
 ],
-"K44": [
-"Design",
-"Kit built and assembled blindfolded by 2 members; problems listed.",
-"Photos and the problem list."
+"M42": [
+"Documentation",
+"Outline done; dated evidence folder set up.",
+"Outline screenshot."
 ],
-"K45": [
+"M43": [
 "Leadership",
 "One full mock interview held with written feedback.",
 "Feedback notes."
 ],
-"K46": [
+"M44": [
 "Leadership",
 "Readiness reviewed; top 5 fixes written with owners.",
 "Note listing fixes and owners."
 ],
-"K47": [
+"M45": [
+"Presentation",
+"Explained without notes.",
+"Who listened and what you missed."
+],
+"M46": [
 "Presentation",
 "Passed.",
 "Score photo."
 ],
-"K48": [
+"M47": [
 "Presentation",
-"Explained; their feedback recorded.",
-"Feedback note."
+"Explained without notes.",
+"Who listened and what you missed."
 ],
-"K49": [
+"M48": [
 "Presentation",
 "Passed.",
 "Score photo."
 ],
-"K50": [
+"M49": [
 "Programming",
-"Each path run 10 times with success rate recorded.",
-"Success-rate table."
+"Each auto run 10 times before and after the fix; success rates recorded.",
+"Before/after success-rate table."
 ],
-"K51": [
+"M50": [
 "Reach",
-"Both partners contacted; applications started.",
-"Messages and application screenshots."
+"Every idea has a coordinator decision and note.",
+"Screenshot of the Ideas tab."
 ],
-"K52": [
-"Sustain",
-"Tracker live with this week's numbers.",
-"Tracker screenshot."
+"M51": [
+"Leadership",
+"Every approved idea has a final decision.",
+"Screenshot of the Ideas tab."
 ],
-"K53": [
-"Sustain",
-"Baseline recorded; review held with changes listed.",
-"Baseline and review notes."
-],
-"K54": [
+"M52": [
 "Documentation",
 "Iteration entry written for the meet; every fix has an owner and date.",
 "The iteration page and fix list."
 ],
-"K55": [
+"M53": [
 "Design",
-"All 3 versions done and tested by a member who has not seen the kit.",
-"The 3 guide files."
+"Part modeled to measured size and checked by the experienced member.",
+"CAD screenshots and the measurements."
 ],
-"K56": [
+"M54": [
+"Design",
+"Part modeled to measured size and checked by the experienced member.",
+"CAD screenshots and the measurements."
+],
+"M55": [
+"Design",
+"Every subsystem labeled with one measured number.",
+"The page."
+],
+"M56": [
+"Connect",
+"Every idea tied to a learning goal.",
+"The plan and budget rows."
+],
+"M57": [
+"Presentation",
+"Explained; their feedback recorded.",
+"Feedback note."
+],
+"M58": [
+"Reach",
+"Plan covers the 2 required Reach criteria.",
+"The plan and budget rows."
+],
+"M59": [
+"Reach",
+"Every approved idea has a budget row.",
+"Screenshot of the budget tab."
+],
+"M60": [
+"Reach",
+"Materials ready; a change list kept after each use.",
+"The materials and change list."
+],
+"M61": [
+"Sustain",
+"Each goal has a number, a date, an owner and a tracking method.",
+"The plan."
+],
+"M62": [
 "Build",
 "One calculation worked out and checked against a measurement.",
 "The worked calculation with the measured value."
 ],
-"K57": [
-"Connect",
-"3 parts published publicly with guides.",
-"Library page and download links."
-],
-"K58": [
+"M63": [
 "Programming",
 "Diagram and failsafe logic written so a judge can follow them.",
 "The control page draft."
 ],
-"K59": [
+"M64": [
 "Programming",
 "Changes made; before/after success rates recorded.",
 "Before/after table."
 ],
-"K60": [
+"M65": [
 "Programming",
 "Retuned; before/after numbers recorded.",
 "Before/after values."
 ],
-"K61": [
+"M66": [
+"Reach",
+"Each approved partner contacted; first date set.",
+"Sent messages and confirmed dates."
+],
+"M67": [
+"Sustain",
+"Tracker live with this week's numbers.",
+"Tracker screenshot."
+],
+"M68": [
 "Finance",
 "$1,000 raised; spending report written.",
 "Report (no account numbers)."
 ],
-"K62": [
+"M69": [
 "Documentation",
 "Timeline and totals pulled from the logs.",
 "The page."
 ],
-"K63": [
+"M70": [
 "Programming",
 "Every sensor on the robot listed with lesson and use.",
 "The sensors table."
 ],
-"K64": [
-"Sustain",
-"Every member listed with a deliverable and a new skill.",
-"The table."
-],
-"K65": [
+"M71": [
 "Build",
 "Spares labeled; swap done in under 5 minutes.",
 "Photo of spares and the swap time."
 ],
-"K66": [
+"M72": [
 "Build",
 "Spares ready; swap time recorded.",
 "Photo of spares and the swap time."
 ],
-"K67": [
+"M73": [
 "Build",
 "Fixes made; full robot passes the subsystem log again.",
 "Before/after test log."
 ],
-"K68": [
+"M74": [
 "Build",
 "10 full runs without a wiring fault.",
 "Run log and photos of fixes."
 ],
-"K69": [
+"M75": [
 "Connect",
-"2 sessions held; each change written with before/after.",
-"Session notes and the changes."
+"Session held; change written with before and after.",
+"Notes and the change."
 ],
-"K70": [
+"M76": [
 "Reach",
-"Session held with 10+ students; contacts collected with permission.",
-"Headcount and permitted photos."
+"Event held and logged with people reached and follow-ups.",
+"Outreach log row and permitted photos."
 ],
-"K71": [
-"Reach",
-"2 demos held; every sign-up followed up; joins counted.",
-"Headcounts, sign-ups and follow-up log."
-],
-"K72": [
+"M77": [
 "Sustain",
-"Both reviews done; before/after rate recorded.",
-"Review notes and the rates."
+"Review held; changes listed.",
+"Review notes."
 ],
-"K73": [
+"M78": [
 "Documentation",
 "Both tables done; every row has a reason and a number.",
 "The two tables (portfolio page)."
 ],
-"K74": [
+"M79": [
 "Presentation",
 "All leads signed off.",
 "Sign-off names."
 ],
-"K75": [
+"M80": [
 "Presentation",
 "All leads signed off.",
 "Sign-off names."
 ],
-"K76": [
+"M81": [
 "Reach",
-"Every event since Dec 1 logged with all fields.",
+"Every event logged with all fields.",
 "Screenshot of the Outreach log tab."
 ],
-"K77": [
+"M82": [
 "Connect",
-"3+ recurring mentors, each tied to a specific change.",
-"The mentor page."
+"Every mentor tied to a specific change.",
+"The page."
 ],
-"K78": [
+"M83": [
 "Documentation",
 "Complete draft ready for review.",
 "Page overview."
 ],
-"K79": [
+"M84": [
 "Leadership",
 "Strategy and final changes agreed.",
 "Decision notes."
 ],
-"K80": [
+"M85": [
 "Documentation",
 "Passed.",
 "Slides and score."
 ],
-"K81": [
+"M86": [
 "Documentation",
 "Passed.",
 "Scores."
 ],
-"K82": [
+"M87": [
 "Leadership",
 "Review done; feedback sent to Kennedy and presenters.",
 "Feedback notes."
 ],
-"K83": [
+"M88": [
 "Leadership",
 "Every must-fix closed or has a backup plan.",
 "Go/no-go note."
 ],
-"K84": [
-"Reach",
-"Night held with 10+ youth; guides used.",
-"Headcount, feedback and permitted photos."
-],
-"K85": [
-"Reach",
-"Session held; feedback collected; 3 changes listed for v2.",
-"Feedback summary and permitted photos."
-],
-"K86": [
-"Connect",
-"5 parts live; 5 teams confirm use or testing.",
-"Team list with what each used."
-],
-"K87": [
-"Design",
-"Changes made from feedback; files published.",
-"Before/after photos and the changes list."
-],
-"K88": [
+"M89": [
 "Finance",
 "Targets met; every sponsor thanked with an update.",
 "Contact log, total and thank-you list."
 ],
-"K89": [
+"M90": [
 "Reach",
-"5 people new to FIRST signed up to volunteer.",
-"Names (first name only) and events."
-],
-"K90": [
-"Design",
-"Concept with sketches and the reasoning behind it.",
-"Sketches and reasoning page."
-],
-"K91": [
-"Reach",
-"All 3 targets met.",
-"Counts for each target and registration proof."
-],
-"K92": [
-"Sustain",
-"4 sessions held with 8+ attendees; who joined is counted.",
-"Attendance and joins."
+"Each recruit listed with what they now do in FIRST.",
+"The record and any confirmation letters."
 ]
 };

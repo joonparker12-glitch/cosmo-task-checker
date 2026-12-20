@@ -13,7 +13,7 @@ body{margin:0;font:17px/1.55 Figtree,ui-sans-serif,system-ui,sans-serif;color:va
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 .wrap{max-width:820px;margin:0 auto;padding:0 16px}
 .mark{display:block;font-size:21px;font-weight:600;letter-spacing:-.02em;padding:12px 0 4px}
-[role=tablist]{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 0 10px}
+[role=tablist]{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px 0 10px}
 [role=tab]{font:500 15px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--off);border:0;border-radius:999px;min-height:46px;padding:4px 8px;cursor:pointer}
 [role=tab][aria-selected=true]{background:var(--ink);color:#fff}
 .badge{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;line-height:20px}
@@ -48,12 +48,13 @@ ul{padding-left:20px;margin:4px 0 14px}li{margin-top:4px}
 .secondary{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
 .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;padding-bottom:16px}
 .days label{margin:0}
+.assign{display:flex;flex-wrap:wrap;gap:0 10px;align-items:end}.assign select{width:auto;flex:1 1 180px}.assign .pill{margin-top:8px}.assign .hint{flex-basis:100%;margin:4px 0 0}
 .send{margin-top:22px;text-align:center}
 #go{width:100%;min-height:54px;margin:8px 0 0;font-size:17px}
 button:disabled{opacity:.5}[hidden]{display:none!important}
 #msg{font-weight:600}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);padding:20px 0}
-@media(max-width:520px){[role=tablist]{grid-template-columns:auto auto auto auto;gap:4px}[role=tab]{font-size:13px;padding:4px 6px}.badge{margin-left:3px;min-width:16px;padding:0 4px;font-size:11px;line-height:16px}}
+@media(max-width:520px){[role=tablist]{grid-template-columns:repeat(5,auto);gap:4px}[role=tab]{font-size:13px;padding:4px 6px}.badge{margin-left:3px;min-width:16px;padding:0 4px;font-size:11px;line-height:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,6 +63,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);paddin
 <button type="button" role="tab" id="t-tasks" aria-controls="p-tasks">Tasks<span class="badge" id="b-tasks" hidden></span></button>
 <button type="button" role="tab" id="t-update" aria-controls="p-update">Update</button>
 <button type="button" role="tab" id="t-avail" aria-controls="p-avail">Availability<span class="badge" id="b-avail" hidden></span></button>
+<button type="button" role="tab" id="t-lead" aria-controls="p-lead">Leads<span class="badge" id="b-lead" hidden></span></button>
 <button type="button" role="tab" id="t-guide" aria-controls="p-guide">Guidelines</button>
 </div></div></header>
 <section class="hero" aria-label="About"><h1>Cosmo Task Checker</h1><p>See what is due, send proof, log hours and mark when you can come.</p></section>
@@ -106,6 +108,10 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);paddin
 <div id="avail"></div></div>
 </div>
 
+<div role="tabpanel" id="p-lead" aria-labelledby="t-lead" hidden>
+<div class="box"><h2>Hand out work</h2><p class="hint">Joon assigns work to leads. Leads hand each task to a crew member here, and it appears on that person's Tasks tab. Handing out needs the team code.</p><div id="leadview"></div></div>
+</div>
+
 <div role="tabpanel" id="p-guide" aria-labelledby="t-guide" hidden>
 <div class="box"><h2>Team rules</h2><ul>
 <li>Deadlines are end of day on the date shown.</li>
@@ -136,5 +142,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);paddin
 <script src="tasks.js"></script>
 <script src="guides.js"></script>
 <script src="outreach.js"></script>
+<script src="team.js"></script>
+<script src="portfolio.js"></script>
 <script src="app.js"></script>
 </body></html>

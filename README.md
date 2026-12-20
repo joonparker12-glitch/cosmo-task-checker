@@ -9,8 +9,16 @@ One page where Cosmobotics members see their tasks, send progress photos, reques
 4. Deploy > New deployment > Web app. Execute as **Me**, access **Anyone**.
 5. Paste the `/exec` URL into `config.js`.
 
-## Publish (GitHub Pages)
-Upload these files to a repository, then Settings > Pages > Deploy from branch `main`, folder `/`.
+## Publish (Vercel, team password)
+The site deploys to Vercel on every push to `main`. `middleware.js` puts a team password in front of every page.
+1. Vercel > this project > Settings > Environment Variables: add `SITE_PASSWORD` (Production). Redeploy. Until it's set, the site shows "Locked".
+2. Changing the password logs everyone out.
+3. Turn off GitHub Pages (Settings > Pages > Source: None), or that copy stays public without a password. The repository itself is public too; make it private to hide `tasks.js`.
+
+## Hand-outs: captain -> leads -> members
+- `team.js` lists each lead, their area, who checks them (`boss`) and their crew. Keep `CREWS` in `apps-script/Code.gs` the same.
+- `portfolio.js` holds the portfolio tasks (P01-P33). Each starts with its lead; the lead hands it to a crew member on the **Leads** tab.
+- Hand-outs are saved in the "Delegations" tab of the submissions sheet. After updating `Code.gs`, redeploy it: Deploy > Manage deployments > Edit > Version: New version (the URL stays the same).
 
 ## Where things go
 - Submissions and check requests: the "Cosmo Task Checker submissions" sheet. Photos: the private Drive folder "Cosmo task photos".
@@ -20,4 +28,4 @@ Upload these files to a repository, then Settings > Pages > Deploy from branch `
 - Outreach by award and Flex Crew roles: edit `outreach.js`. A role claim arrives as a check request named "Open role claim".
 - Reminders and "Check requested" marks are kept in each member's own browser; the page cannot read the backend.
 
-The page and task list (first names included) are public. Never commit the team code.
+Never commit the team code or the site password.

@@ -4,6 +4,18 @@ const TEAMS = ["Build","Design","Programming","Outreach","Documentation","Leader
 const NAMES = ["Andrew","Anvitha","David","Haven","Jeremy","Joon","Joshua","Kaan","Kennedy","Lasaya","Marc",
   "Max Lim","Maya","Nithin","Noyan","Reaya","Rohan","Rylee","Sophia","Sy","Vishwa"];
 
+// Who may hand work to whom. Keep in step with team.js on the site.
+const CAPTAIN = "Joon";
+const CREWS = {
+  "Kaan": ["Andrew","Jeremy","Noyan","Nithin","Max Lim","Sy","Sophia"],
+  "Marc": ["Vishwa"],
+  "Kennedy": ["David","Joshua","Sy"],
+  "Lasaya": ["Haven","Reaya","Anvitha","Maya","Rylee","Sophia","Rohan","Max Lim"],
+  "Haven": ["Maya","Rylee"],
+  "Reaya": ["Sophia"],
+  "Anvitha": ["Rohan","Max Lim"]
+};
+
 function setup() {
   const p = PropertiesService.getScriptProperties();
   if (!p.getProperty("SHEET_ID")) {
@@ -18,6 +30,19 @@ function setup() {
     "Share this code with the team privately: " + p.getProperty("TEAM_CODE"));
 }
 
+// Hand-outs are public to the site (task IDs and first names only), so leads' choices show for everyone.
+function doGet(e) {
+  if (!e || !e.parameter || e.parameter.action !== "delegations") return reply({ok:false, error:"Unknown request"});
+  const p = PropertiesService.getScriptProperties();
+  const ss = SpreadsheetApp.openById(p.getProperty("SHEET_ID"));
+  const sh = ss.getSheetByName("Delegations");
+  if (!sh || sh.getLastRow() < 2) return reply({ok:true, delegations:[]});
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues();
+  const latest = {};
+  rows.forEach(r => { latest[r[2]] = {at: new Date(r[0]).toISOString(), by: r[1], task: r[2], to: r[3], note: r[4]}; });
+  return reply({ok:true, delegations: Object.keys(latest).map(k => latest[k])});
+}
+
 function reply(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function clean(v, max) { const s = String(v == null ? "" : v).slice(0, max); return /^[=+\-@]/.test(s) ? "'" + s : s; }
 
@@ -30,6 +55,18 @@ function doPost(e) {
     if (!code || d.code !== code) return reply({ok:false, error:"Wrong team code"});
     if (NAMES.indexOf(d.name) < 0) return reply({ok:false, error:"Unknown name"});
     if (!/^[a-f0-9]{20}$/.test(d.rid)) return reply({ok:false, error:"Bad request"});
+    if (d.delegate) {
+      const g = d.delegate, id = String(g.task || "");
+      if (!/^[A-Z]\d{2,3}$/.test(id) || NAMES.indexOf(g.to) < 0) return reply({ok:false, error:"Bad hand-out"});
+      if (d.name !== CAPTAIN && (CREWS[d.name] || []).indexOf(g.to) < 0) return reply({ok:false, error:g.to + " isn't in your crew"});
+      lock.waitLock(30000);
+      const ss = SpreadsheetApp.openById(p.getProperty("SHEET_ID"));
+      let sh = ss.getSheetByName("Delegations");
+      if (!sh) { sh = ss.insertSheet("Delegations"); sh.appendRow(["Received","By","Task ID","To","Note","ID"]); }
+      if (sh.getRange("F:F").createTextFinder(d.rid).matchEntireCell(true).findNext()) return reply({ok:true});
+      sh.appendRow([new Date(), d.name, id, g.to, clean(g.note, 300), d.rid]);
+      return reply({ok:true});
+    }
     const h = d.hours;
     if (h && (TEAMS.indexOf(h.team) < 0 || !/^\d{4}-\d{2}-\d{2}$/.test(h.date))) return reply({ok:false, error:"Check the hours fields"});
     const photos = (d.photos || []).slice(0, 3);

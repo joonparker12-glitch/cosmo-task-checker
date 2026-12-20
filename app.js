@@ -13,7 +13,42 @@ const sentKey = () => "checked-" + $("member").value;
 const mine = () => TASKS.filter(t => t.owner === $("member").value).sort((a, b) => a.due.localeCompare(b.due));
 const tone = t => (load(sentKey()) || []).includes(t.id) ? "green" : daysUntil(t.due) < 0 ? "red" : daysUntil(t.due) <= 3 ? "amber" : "";
 
-const names = [...new Set(TASKS.map(t => t.owner))].sort();
+// ---------- delegation chain: captain -> leads -> members
+const isLead = n => n === TEAM.captain || !!TEAM.leads[n];
+const leadFor = n => Object.keys(TEAM.leads).find(l => TEAM.leads[l].crew.includes(n) && TEAM.leads[l].boss === TEAM.captain)
+  || Object.keys(TEAM.leads).find(l => TEAM.leads[l].crew.includes(n)) || TEAM.captain;
+for (const t of TASKS) { t.orig = t.owner; if (!t.lead) t.lead = TEAM.leads[t.owner] ? t.owner : leadFor(t.owner); }
+function setChecker(t) {
+  if (!t.id.startsWith("P")) return;                       // older tasks keep the checker they were given
+  t.checker = t.owner === t.lead ? (TEAM.leads[t.lead] ? TEAM.leads[t.lead].boss : TEAM.captain) : t.lead;
+}
+TASKS.forEach(setChecker);
+const DELEG = load("deleg") || {};
+// A hand-out counts if the person who made it may assign that task: the captain, the task's lead, or the lead who holds it now.
+function allowed(d, t) {
+  if (!t || !ROSTER.includes(d.to)) return false;
+  if (d.by === TEAM.captain) return true;
+  return (d.by === t.lead || (d.by === t.ownerBefore && TEAM.leads[d.by])) && crewOf(d.by).includes(d.to);
+}
+function applyDeleg() {
+  for (const t of TASKS) { t.owner = t.orig; }
+  const list = Object.values(DELEG).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  for (const d of list) { const t = TASKS.find(x => x.id === d.task); if (!t) continue; t.ownerBefore = t.owner; if (allowed(d, t)) t.owner = d.to; }
+  TASKS.forEach(setChecker);
+}
+applyDeleg();
+async function pullDeleg() {
+  if (!SCRIPT_URL) return;
+  try {
+    const r = await (await fetch(SCRIPT_URL + "?action=delegations")).json();
+    if (!r.ok) return;
+    for (const k of Object.keys(DELEG)) delete DELEG[k];
+    for (const d of r.delegations) DELEG[d.task] = d;          // newest row per task wins
+    save("deleg", DELEG); applyDeleg(); fillMember();
+  } catch { /* offline or backend not updated yet: keep the last copy */ }
+}
+
+const names = [...ROSTER].sort();
 $("member").append(opt("", "Choose your name"), ...names.map(n => opt(n, n)));
 $("date").value = today();
 
@@ -25,7 +60,7 @@ function show(id, focus) {
     $(t.getAttribute("aria-controls")).hidden = !on;
     if (on && focus) t.focus();
   }
-  document.querySelector(".send").hidden = id === "t-guide";
+  document.querySelector(".send").hidden = id === "t-guide" || id === "t-lead";
 }
 tabs.forEach((t, i) => {
   t.onclick = () => { show(t.id); if (scrollY > 250) $("main").scrollIntoView(); };
@@ -48,7 +83,12 @@ function howTo(t) {
 function card(t) {
   const k = tone(t), c = el("article", "card " + k), team = (GUIDES[t.id] || ["Team"])[0];
   c.append(el("span", "tag", team), el("span", "tag " + k, k === "green" ? "Check requested" : when(daysUntil(t.due))));
-  c.append(el("p", "title", t.task), el("p", "hint", `Deadline: ${nice(t.due)} · Checker: ${t.checker}`));
+  c.append(el("p", "title", t.task), el("p", "hint", `Deadline: ${nice(t.due)} · Checker: ${t.checker}` + (t.lead && t.lead !== t.owner ? ` · From: ${t.lead}` : "")));
+  if (t.owner === $("member").value && isLead(t.owner) && t.lead === t.owner && crewOf(t.owner).length) {
+    const h = el("button", "pill secondary", "Hand this out (Leads tab)"); h.type = "button";
+    h.onclick = () => { show("t-lead", true); $("main").scrollIntoView(); };
+    c.append(h);
+  }
   const d = el("details"); d.append(el("summary", "", "How to finish this"), howTo(t));
   const b = el("button", "pill secondary", "Send update on this task"); b.type = "button";
   b.onclick = () => { $("task").value = t.id; $("task").onchange(); show("t-update", true); $("main").scrollIntoView(); };
@@ -142,11 +182,74 @@ function renderRoles() {
     c.append(b); return c;
   }));
 }
+// ---------- Leads tab
+function assigner(t, me) {
+  const box = el("div", "assign"), sel = el("select"), msg = el("p", "hint");
+  const crew = crewOf(me).filter(n => n !== t.owner);
+  sel.append(opt("", "Hand to…"), ...crew.map(n => opt(n, n + (TEAM.leads[n] ? " (lead)" : ""))));
+  if (t.suggest && crew.includes(t.suggest) && t.owner === t.lead) sel.value = t.suggest;
+  const b = el("button", "pill primary", t.owner === me ? "Hand out" : "Reassign"); b.type = "button";
+  b.onclick = async () => {
+    if (!sel.value) { msg.textContent = "Pick a person."; return; }
+    if (!$("code").value) { msg.textContent = "Enter the team code at the top first."; $("code").focus(); return; }
+    if (!SCRIPT_URL) { msg.textContent = "Not connected yet: the captain still needs to add the script URL."; return; }
+    b.disabled = true; msg.textContent = "Sending…";
+    const d = { task: t.id, to: sel.value, by: me, at: new Date().toISOString() };
+    try {
+      const r = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ rid: newId(), code: $("code").value, name: me, delegate: d }) })).json();
+      if (!r.ok) throw new Error(r.error);
+      DELEG[t.id] = d; save("deleg", DELEG); applyDeleg(); fillMember(); show("t-lead");
+    } catch (e) { msg.textContent = "Couldn't send: " + e.message; b.disabled = false; }
+  };
+  box.append(sel, b, msg); return box;
+}
+function leadCard(t, me) {
+  const k = tone(t), c = el("article", "card " + k), team = (GUIDES[t.id] || ["Team"])[0];
+  c.append(el("span", "tag", team), el("span", "tag " + k, when(daysUntil(t.due))), el("span", "tag", t.owner === me ? "Not handed out" : "With " + t.owner));
+  c.append(el("p", "title", t.task));
+  const g = GUIDES[t.id]; if (g) c.append(el("p", "hint", "Done when: " + g[1]));
+  if (t.suggest && t.owner === me) c.append(el("p", "hint", "Suggested: " + t.suggest));
+  c.append(assigner(t, me)); return c;
+}
+function renderLead() {
+  const me = $("member").value, box = $("leadview"); box.replaceChildren();
+  const fresh = t => t.id.startsWith("P") || daysUntil(t.due) >= -7;   // skip old December tasks
+  const pending = TASKS.filter(t => t.owner === me && t.lead === me && isLead(me) && fresh(t));
+  $("b-lead").hidden = !pending.length; $("b-lead").textContent = pending.length;
+  if (!me) { box.append(el("p", "", "Pick your name above.")); return; }
+  if (!isLead(me)) {
+    const l = leadFor(me); box.append(note("", "This tab is for leads", `Your lead is ${l}. Work they hand you shows up on your Tasks tab.`)); return;
+  }
+  const info = me === TEAM.captain ? "You assign work to the leads. Each lead hands it to a crew member." :
+    `You lead ${TEAM.leads[me].area}. Hand each task to someone in your crew: ${TEAM.leads[me].crew.join(", ")}. You check their work; ${TEAM.leads[me].boss} checks yours.`;
+  box.append(note("", "How hand-outs work", info));
+  if (me === TEAM.captain) {
+    const rows = Object.entries(TEAM.leads).map(([l, x]) => {
+      const mineL = TASKS.filter(t => t.lead === l && fresh(t)), waiting = mineL.filter(t => t.owner === l && t.lead === l && t.id.startsWith("P"));
+      const late = mineL.filter(t => daysUntil(t.due) < 0 && tone(t) !== "green");
+      const d = el("details"); d.append(el("summary", "", `${l} · ${x.area} · ${waiting.length} not handed out · ${late.length} overdue`));
+      d.append(...mineL.filter(t => daysUntil(t.due) >= -14).sort((a, b) => a.due.localeCompare(b.due)).map(t => leadCard(t, me)));
+      return d;
+    });
+    box.append(el("h3", "", "Every lead"), ...rows); return;
+  }
+  if (pending.length) box.append(el("h3", "", `Waiting for you to hand out (${pending.length})`), ...pending.sort((a, b) => a.due.localeCompare(b.due)).map(t => leadCard(t, me)));
+  else box.append(note("green", "All handed out", "Everything you lead has an owner."));
+  const out = TASKS.filter(t => fresh(t) && (t.lead === me || TEAM.leads[me].crew.includes(t.owner) && t.checker === me) && t.owner !== me);
+  if (out.length) {
+    box.append(el("h3", "", "Your crew's work"));
+    for (const n of [...new Set(out.map(t => t.owner))].sort()) {
+      const ts = out.filter(t => t.owner === n), late = ts.filter(t => daysUntil(t.due) < 0 && tone(t) !== "green").length;
+      const d = el("details"); d.append(el("summary", "", `${n} · ${ts.length} task${ts.length > 1 ? "s" : ""}` + (late ? ` · ${late} overdue` : "")));
+      d.append(...ts.sort((a, b) => a.due.localeCompare(b.due)).map(t => leadCard(t, me))); box.append(d);
+    }
+  }
+}
 function fillMember() {
   const list = mine();
   const group = el("optgroup"); group.label = "Claim a Flex Crew role"; group.append(...claims.map(t => opt(t.id, t.task)));
   $("task").replaceChildren(opt("", "No task"), ...list.map(t => opt(t.id, t.task)), group);
-  $("task").onchange(); renderTasks(); renderAvail(); renderRoles();
+  $("task").onchange(); renderTasks(); renderAvail(); renderRoles(); renderLead();
 }
 $("task").onchange = () => {
   const t = TASKS.find(x => x.id === $("task").value);   // role claims have no guide
@@ -263,3 +366,4 @@ const remembered = load("name");
 if (names.includes(remembered)) $("member").value = remembered;
 fillMember();
 show("t-tasks");
+pullDeleg();

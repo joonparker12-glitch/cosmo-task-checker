@@ -628,5 +628,89 @@ const TASKS = [
   "task": "Recruitment record: people new to FIRST recruited (teams, coaches, mentors, volunteers) with proof",
   "due": "2027-02-27",
   "checker": "Lasaya"
+ },
+ {
+  "id": "M91",
+  "owner": "Kennedy",
+  "task": "Put the portfolio onto Canva following Joon's framework (with David and Sy)",
+  "due": "2027-01-06",
+  "checker": "Joon"
+ },
+ {
+  "id": "M92",
+  "owner": "Rylee",
+  "task": "Clean the garage: clear benches, sort parts bins, sweep",
+  "due": "2027-01-03",
+  "checker": "Kaan"
+ },
+ {
+  "id": "M93",
+  "owner": "Maya",
+  "task": "Clean the garage: clear benches, sort parts bins, sweep",
+  "due": "2027-01-03",
+  "checker": "Kaan"
+ },
+ {
+  "id": "M94",
+  "owner": "Andrew",
+  "task": "Clean the garage: clear benches, sort parts bins, sweep",
+  "due": "2027-01-03",
+  "checker": "Kaan"
+ },
+ {
+  "id": "M95",
+  "owner": "Rohan",
+  "task": "New sponsors: sponsor resume from the portfolio, target list, email draft; bring to Rohan/Joon before sending (with Anvitha, Max Lim, Sophia)",
+  "due": "2027-01-08",
+  "checker": "Joon"
+ },
+ {
+  "id": "M96",
+  "owner": "Sean",
+  "task": "Tune the prototype shooter (Sean's shooter) and log results",
+  "due": "2027-01-06",
+  "checker": "Marc"
+ },
+ {
+  "id": "M97",
+  "owner": "Kaan",
+  "task": "Attach the intake to the robot (with Nithin)",
+  "due": "2027-01-04",
+  "checker": "Joon"
+ },
+ {
+  "id": "M98",
+  "owner": "Lasaya",
+  "task": "Press: start the script and keep the portfolio Canva updated (with Maya, Haven)",
+  "due": "2027-01-08",
+  "checker": "Joon"
+ },
+ {
+  "id": "M99",
+  "owner": "Rohan",
+  "task": "Schedule finance and sponsor meetings",
+  "due": "2027-01-05",
+  "checker": "Joon"
+ },
+ {
+  "id": "M100",
+  "owner": "Marc",
+  "task": "Wrap up software and autonomous (with Vishwa)",
+  "due": "2027-01-12",
+  "checker": "Joon"
+ },
+ {
+  "id": "M101",
+  "owner": "Max Lim",
+  "task": "Merge the task workflow and the hours log into one tracker; keep weekly hours current",
+  "due": "2027-01-10",
+  "checker": "Joon"
+ },
+ {
+  "id": "M102",
+  "owner": "Jeremy",
+  "task": "Wiring: protective covers and cable cleanup (with Noyan)",
+  "due": "2027-01-06",
+  "checker": "Kaan"
  }
 ];

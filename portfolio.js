@@ -23,7 +23,7 @@ const PORTFOLIO_TASKS = [
   "id": "P03",
   "owner": "Haven",
   "lead": "Haven",
-  "task": "Portfolio: letters from Canyon Creek and Garro Thompson; confirm Canyon Creek coaching hours (5 hours a week, 2 years)",
+  "task": "Portfolio: letter from Canyon Creek; confirm Canyon Creek coaching hours (about 5 hours a week)",
   "due": "2027-01-06",
   "checker": "",
   "suggest": "Maya"
@@ -50,7 +50,7 @@ const PORTFOLIO_TASKS = [
   "id": "P06",
   "owner": "Haven",
   "lead": "Haven",
-  "task": "Portfolio photos (Reach): athlete driving the robot, a student with a first print, camp wide shot, Garro Thursday visit, Canyon Creek practice, Meridian team, Camp CAMP toys, FLL judging table",
+  "task": "Portfolio photos (Reach): athlete driving the robot, a student with a first print, camp wide shot, Canyon Creek practice, Meridian team, Camp CAMP toys, FLL judging table",
   "due": "2027-01-08",
   "checker": "",
   "suggest": "Rylee"

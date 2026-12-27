@@ -21,6 +21,7 @@ header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid v
 h1{font-size:clamp(2.25rem,6vw,3.5rem);font-weight:500;line-height:1.1;letter-spacing:-.025em;margin:0;text-wrap:balance}
 .hero p{font-size:1.15rem;color:var(--slate);margin:10px auto 0;max-width:40ch}
 main{padding-top:4px;padding-bottom:40px}
+.tt{width:100%;border-collapse:collapse;font-size:15px}.tt th,.tt td{text-align:left;padding:7px 6px;border-bottom:1px solid #0001}.tt td.n{text-align:right;font-variant-numeric:tabular-nums}.tt tr.low td{color:#b0339e}
 .box{background:var(--off);border-radius:28px;padding:22px 20px;margin-top:18px}
 h2{font-size:1.6rem;font-weight:500;letter-spacing:-.02em;margin:0 0 6px}
 h3{font-size:1.05rem;font-weight:600;margin:22px 0 4px}
@@ -54,7 +55,7 @@ ul{padding-left:20px;margin:4px 0 14px}li{margin-top:4px}
 button:disabled{opacity:.5}[hidden]{display:none!important}
 #msg{font-weight:600}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);padding:20px 0}
-@media(max-width:520px){[role=tablist]{grid-template-columns:repeat(5,auto);gap:4px}[role=tab]{font-size:13px;padding:4px 6px}.badge{margin-left:3px;min-width:16px;padding:0 4px;font-size:11px;line-height:16px}}
+@media(max-width:520px){[role=tablist]{grid-template-columns:repeat(6,auto);gap:4px}[role=tab]{font-size:13px;padding:4px 6px}.badge{margin-left:3px;min-width:16px;padding:0 4px;font-size:11px;line-height:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,6 +65,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);paddin
 <button type="button" role="tab" id="t-update" aria-controls="p-update">Update</button>
 <button type="button" role="tab" id="t-avail" aria-controls="p-avail">Availability<span class="badge" id="b-avail" hidden></span></button>
 <button type="button" role="tab" id="t-lead" aria-controls="p-lead">Leads<span class="badge" id="b-lead" hidden></span></button>
+<button type="button" role="tab" id="t-team" aria-controls="p-team">Team</button>
 <button type="button" role="tab" id="t-guide" aria-controls="p-guide">Guidelines</button>
 </div></div></header>
 <section class="hero" aria-label="About"><h1>Cosmo Task Checker</h1><p>See what is due, send proof, log hours and mark when you can come.</p></section>
@@ -112,6 +114,9 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);paddin
 <div class="box"><h2>Hand out work</h2><p class="hint">Joon assigns work to leads. Leads hand each task to a crew member here, and it appears on that person's Tasks tab. Handing out needs the team code.</p><div id="leadview"></div></div>
 </div>
 
+<div role="tabpanel" id="p-team" aria-labelledby="t-team" hidden>
+<div class="box"><h2>Hours and work</h2><p class="hint" id="teamhint"></p><div id="teamview"></div></div>
+</div>
 <div role="tabpanel" id="p-guide" aria-labelledby="t-guide" hidden>
 <div class="box"><h2>Team rules</h2><ul>
 <li>Deadlines are end of day on the date shown.</li>
@@ -144,5 +149,6 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--slate);paddin
 <script src="outreach.js"></script>
 <script src="team.js"></script>
 <script src="portfolio.js"></script>
+<script src="hours.js"></script>
 <script src="app.js"></script>
 </body></html>

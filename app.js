@@ -60,7 +60,7 @@ function show(id, focus) {
     $(t.getAttribute("aria-controls")).hidden = !on;
     if (on && focus) t.focus();
   }
-  document.querySelector(".send").hidden = id === "t-guide" || id === "t-lead";
+  document.querySelector(".send").hidden = id === "t-guide" || id === "t-lead" || id === "t-team";
 }
 tabs.forEach((t, i) => {
   t.onclick = () => { show(t.id); if (scrollY > 250) $("main").scrollIntoView(); };
@@ -367,3 +367,24 @@ if (names.includes(remembered)) $("member").value = remembered;
 fillMember();
 show("t-tasks");
 pullDeleg();
+
+// Team tab: weekly hours next to each member's open tasks, so leads can balance work.
+function renderTeam() {
+  const open = n => TASKS.filter(t => t.owner === n && t.due && daysUntil(t.due) >= -7).length;
+  const hrs = n => (HOURS.perWeek[n] ?? null);
+  const rows = names.map(n => ({ n, h: hrs(n), o: open(n), lead: n === TEAM.captain ? "captain" : TEAM.leads[n] ? "lead" : (leadFor(n) || "") }))
+    .sort((x, y) => (y.h ?? -1) - (x.h ?? -1) || x.n.localeCompare(y.n));
+  const tb = el("table", "tt"), head = el("tr");
+  ["Member", "Hours/week", "Open tasks", "Lead"].forEach(t => head.append(el("th", "", t)));
+  tb.append(head);
+  for (const r of rows) {
+    const tr = el("tr", r.h !== null && r.h < 2 ? "low" : "");
+    tr.append(el("td", "", r.n), el("td", "n", r.h === null ? "not logged" : r.h + (HOURS.note[r.n] ? " *" : "")),
+      el("td", "n", String(r.o)), el("td", "", r.lead));
+    tb.append(tr);
+  }
+  $("teamview").replaceChildren(tb);
+  const notes = Object.entries(HOURS.note).map(([k, v]) => k + ": " + v).join("; ");
+  $("teamhint").textContent = "Week of " + nice(HOURS.week) + ". Open tasks are due within the last week or later. Pink rows are under 2 hours a week. * " + notes + ".";
+}
+renderTeam();

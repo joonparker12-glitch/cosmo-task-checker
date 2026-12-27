@@ -631,9 +631,9 @@ const TASKS = [
  },
  {
   "id": "M91",
-  "with": ["David", "Sy"],
+  "with": ["David", "Sy", "Sophia"],
   "owner": "Kennedy",
-  "task": "Put the portfolio onto Canva following Joon's framework (with David and Sy)",
+  "task": "Copy the framework onto the official portfolio Canva document and finish the graphics and design (with David, Sy, Sophia)",
   "due": "2027-01-06",
   "checker": "Joon"
  },
@@ -719,5 +719,47 @@ const TASKS = [
   "task": "Wiring: protective covers and cable cleanup (with Noyan)",
   "due": "2027-01-06",
   "checker": "Kaan"
+ },
+ {
+  "id": "M103",
+  "owner": "Vishwa",
+  "with": [
+   "Sean"
+  ],
+  "task": "Finish LUT and PID tuning on Sean's shooter; log the tuned table",
+  "due": "2027-01-03",
+  "checker": "Marc"
+ },
+ {
+  "id": "M104",
+  "owner": "Joshua",
+  "with": [
+   "Kaan"
+  ],
+  "task": "Assemble Josh's shooter",
+  "due": "2026-12-28",
+  "checker": "Kaan"
+ },
+ {
+  "id": "M105",
+  "owner": "Kaan",
+  "with": [
+   "Andrew"
+  ],
+  "task": "Finish testing the drivetrain; log results",
+  "due": "2026-12-31",
+  "checker": "Joon"
+ },
+ {
+  "id": "M106",
+  "owner": "Lasaya",
+  "with": [
+   "Maya",
+   "Haven",
+   "Reaya"
+  ],
+  "task": "Press: run mock judge sessions and practice presenting",
+  "due": "2027-01-10",
+  "checker": "Joon"
  }
 ];

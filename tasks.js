@@ -631,6 +631,7 @@ const TASKS = [
  },
  {
   "id": "M91",
+  "with": ["David", "Sy"],
   "owner": "Kennedy",
   "task": "Put the portfolio onto Canva following Joon's framework (with David and Sy)",
   "due": "2027-01-06",
@@ -659,6 +660,7 @@ const TASKS = [
  },
  {
   "id": "M95",
+  "with": ["Anvitha", "Max Lim", "Sophia"],
   "owner": "Rohan",
   "task": "New sponsors: sponsor resume from the portfolio, target list, email draft; bring to Rohan/Joon before sending (with Anvitha, Max Lim, Sophia)",
   "due": "2027-01-08",
@@ -673,6 +675,7 @@ const TASKS = [
  },
  {
   "id": "M97",
+  "with": ["Nithin"],
   "owner": "Kaan",
   "task": "Attach the intake to the robot (with Nithin)",
   "due": "2027-01-04",
@@ -680,6 +683,7 @@ const TASKS = [
  },
  {
   "id": "M98",
+  "with": ["Maya", "Haven"],
   "owner": "Lasaya",
   "task": "Press: start the script and keep the portfolio Canva updated (with Maya, Haven)",
   "due": "2027-01-08",
@@ -694,6 +698,7 @@ const TASKS = [
  },
  {
   "id": "M100",
+  "with": ["Vishwa"],
   "owner": "Marc",
   "task": "Wrap up software and autonomous (with Vishwa)",
   "due": "2027-01-12",
@@ -701,6 +706,7 @@ const TASKS = [
  },
  {
   "id": "M101",
+  "with": ["Joon"],
   "owner": "Max Lim",
   "task": "Merge the task workflow and the hours log into one tracker; keep weekly hours current",
   "due": "2027-01-10",
@@ -708,6 +714,7 @@ const TASKS = [
  },
  {
   "id": "M102",
+  "with": ["Noyan"],
   "owner": "Jeremy",
   "task": "Wiring: protective covers and cable cleanup (with Noyan)",
   "due": "2027-01-06",

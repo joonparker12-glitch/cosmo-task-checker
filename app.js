@@ -10,7 +10,7 @@ const daysUntil = d => Math.round((new Date(d + "T12:00") - new Date(today() + "
 const nice = d => new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 const when = n => n < -1 ? `${-n} days overdue` : n === -1 ? "1 day overdue" : n === 0 ? "due today" : n === 1 ? "due tomorrow" : `${n} days left`;
 const sentKey = () => "checked-" + $("member").value;
-const mine = () => TASKS.filter(t => t.owner === $("member").value).sort((a, b) => a.due.localeCompare(b.due));
+const mine = () => TASKS.filter(t => t.owner === $("member").value || (t.with || []).includes($("member").value)).sort((a, b) => a.due.localeCompare(b.due));
 const tone = t => (load(sentKey()) || []).includes(t.id) ? "green" : daysUntil(t.due) < 0 ? "red" : daysUntil(t.due) <= 3 ? "amber" : "";
 
 // ---------- delegation chain: captain -> leads -> members
@@ -370,7 +370,7 @@ pullDeleg();
 
 // Team tab: weekly hours next to each member's open tasks, so leads can balance work.
 function renderTeam() {
-  const open = n => TASKS.filter(t => t.owner === n && t.due && daysUntil(t.due) >= -7).length;
+  const open = n => TASKS.filter(t => (t.owner === n || (t.with || []).includes(n)) && t.due && daysUntil(t.due) >= -7).length;
   const hrs = n => (HOURS.perWeek[n] ?? null);
   const rows = names.map(n => ({ n, h: hrs(n), o: open(n), lead: n === TEAM.captain ? "captain" : TEAM.leads[n] ? "lead" : (leadFor(n) || "") }))
     .sort((x, y) => (y.h ?? -1) - (x.h ?? -1) || x.n.localeCompare(y.n));
